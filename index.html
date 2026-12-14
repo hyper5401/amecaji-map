@@ -207,8 +207,21 @@ input,select{font:inherit;color:inherit}
   position:absolute;left:-.34rem;top:-.34rem;width:.68rem;height:.68rem;border-radius:50%;
   background:var(--c);box-shadow:0 0 0 2px var(--surf),0 1px 4px rgba(16,24,40,.35);
 }
-.pin.sel{z-index:9}
-.pin.sel .dot{left:-.44rem;top:-.44rem;width:.88rem;height:.88rem;box-shadow:0 0 0 3px var(--surf),0 0 0 5px var(--c),0 2px 8px rgba(16,24,40,.4)}
+.pin.sel{z-index:12}
+/* 선택된 매장 핀 — 크게 키우고 붉은 네온 링이 숨쉬는 펄스 */
+.pin.sel .dot{
+  left:-1.35rem;top:-1.35rem;width:2.7rem;height:2.7rem;background:var(--c);
+  box-shadow:0 0 0 2.5px var(--surf),0 0 0 5px #FF3B30,0 10px 22px -10px rgba(255,59,48,.85);
+}
+.pin.sel .dot::after{content:'';position:absolute;inset:36%;border-radius:50%;background:#fff;opacity:.95}
+/* 네온 링이 숨쉬듯 커졌다 작아지는 펄스 (밤 테마에서도 붉게 보이도록 투명도는 유지) */
+.pin.sel .dot::before{
+  content:'';position:absolute;inset:-5px;border-radius:50%;border:3px solid #FF3B30;
+  box-shadow:0 0 12px 3px rgba(255,59,48,.5);
+  animation:pinBeat 1.5s cubic-bezier(.4,0,.3,1) infinite;
+}
+@keyframes pinBeat{0%,100%{transform:scale(.94)}50%{transform:scale(1.3)}}
+@media (prefers-reduced-motion: reduce){ .pin.sel .dot::before{animation:none} }
 .pin .lbl{
   position:absolute;left:0;bottom:.55rem;transform:translateX(-50%);
   display:none;align-items:center;gap:.22rem;white-space:nowrap;max-width:11rem;
@@ -218,13 +231,35 @@ input,select{font:inherit;color:inherit}
 }
 .pin .lbl .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .pin .lbl.below{top:.55rem;bottom:auto}
-.pin.sel .lbl{max-width:15rem}
+.pin .lbl .rg2{display:none}
+.pin.sel .lbl{
+  bottom:1.95rem;max-width:13.5rem;flex-direction:column;align-items:center;gap:.04rem;
+  padding:.3rem .62rem .26rem;border-radius:.6rem;border:2px solid #FF3B30;
+  box-shadow:0 12px 26px -12px rgba(16,24,40,.6),0 0 0 4px rgba(255,59,48,.16);
+  font-size:.88rem;font-weight:800;
+}
+.pin.sel .lbl.below{top:1.95rem;bottom:auto}
+.pin.sel .lbl i{display:none}
+.pin.sel .lbl .tx{max-width:12.5rem;font-size:.88rem;font-weight:800}
+.pin.sel .lbl .rg2{display:block;font-size:.62rem;font-weight:800;color:#D31F16;letter-spacing:-.01em}
+html[data-theme="night"] .pin.sel .lbl .rg2{color:#FF9C94}
+.pin.sel .lbl::after{
+  content:'';position:absolute;left:50%;bottom:-.34rem;width:.54rem;height:.54rem;
+  transform:translateX(-50%) rotate(45deg);background:var(--surf);
+  border-right:2px solid #FF3B30;border-bottom:2px solid #FF3B30;
+}
+.pin.sel .lbl.below::after{
+  top:-.34rem;bottom:auto;border:0;border-left:2px solid #FF3B30;border-top:2px solid #FF3B30;
+}
 .pins.is-search .pin .lbl{max-width:9.5rem}
 .pin .lbl i{width:.36rem;height:.36rem;border-radius:50%;background:var(--c);flex:0 0 auto}
 .pin .lbl.on,.pin.sel .lbl{display:flex}
-.pin.sel .lbl{border-color:var(--c);box-shadow:0 6px 18px -6px rgba(16,24,40,.45)}
 @media (hover:hover){ .pin:hover .lbl{display:flex} }
 .pins.measuring .pin .lbl{display:flex !important}
+/* 한 매장을 고르면 나머지 핀·묶음은 한 걸음 물러난다 */
+.pins.has-sel .pin:not(.sel){opacity:.6;filter:saturate(.75)}
+.pins.has-sel .cl{opacity:.62}
+.pins.has-sel .rg{opacity:.7}
 
 .cl{position:absolute;left:0;top:0;width:0;height:0;pointer-events:auto;z-index:4;touch-action:none}
 .cl .b{
@@ -954,6 +989,85 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
     if (dx || dy) flyTo({cx: cam.cx + dx * cam.k, cy: cam.cy + dy * cam.k, k: cam.k}, 320);
   }
 
+  /* ---------- 선택한 매장으로 지도 이동 ---------- */
+  var focusTok = 0, FOCUS_Z = 16, FOCUS_Z_MAX = 19;   /* 선택 매장은 최소 이 확대에서 보여 준다 */
+  /* 지금 눈에 보이는 지도 영역의 중심 (바텀시트·상단 필터바·데스크톱 상세 패널 제외) */
+  function focusPoint(){
+    var W = size.w, H = size.h, top = 0, bottom = H, left = 0, right = W;
+    var mr = mapwrap.getBoundingClientRect();
+    var fb = document.getElementById('fbar');
+    if (fb){
+      var fr = fb.getBoundingClientRect();
+      if (fr.height && fr.bottom > mr.top && fr.bottom < mr.bottom) top = Math.max(8, Math.round(fr.bottom - mr.top) + 10);
+    }
+    if (detailEl && detailEl.classList.contains('on')){
+      var dr = detailEl.getBoundingClientRect();
+      if (dr.height && dr.height < mr.height * 0.92){
+        if (window.matchMedia('(min-width: 800px)').matches){
+          var rx = Math.round(dr.left - mr.left) - 12;
+          if (rx > 260) right = Math.min(right, rx);
+        } else {
+          var by = Math.round(dr.top - mr.top) - 12;
+          if (by > 150) bottom = Math.min(bottom, by);
+        }
+      }
+    }
+    if (bottom - top < 200){
+      var mid = (top + bottom) / 2;
+      top = Math.max(0, Math.min(H - 200, mid - 100));
+      bottom = top + 200;
+    }
+    return {
+      x: Math.max(100, Math.min(W - 70, Math.round((left + right) / 2))),
+      y: Math.max(top + 96, Math.min(bottom - 30, Math.round((top + bottom) / 2)))
+    };
+  }
+  function panToShop(s){
+    if (!s) return;
+    var v = focusPoint(), dx = v.x - size.w / 2, dy = v.y - size.h / 2;
+    if (TILES_ON && LMAP){
+      var z = Math.min(FOCUS_Z_MAX, Math.max(LMAP.getZoom(), FOCUS_Z));
+      var p = LMAP.project([s.la, s.ln], z);
+      var c = LMAP.unproject(p.subtract(L.point(dx, dy)), z);
+      try{ LMAP.flyTo(c, z, {duration:.8, easeLinearity:.25}); }
+      catch(e){ LMAP.setView(c, z, {animate:false}); syncFromMap(); }
+      return;
+    }
+    /* SVG 지도는 타일 z16만큼 당기면 길이 사라지므로, 최대 확대에서 한 단계 물러선 배율로 맞춘다 */
+    var kz = Math.max(182.8125 / Math.pow(2, FOCUS_Z), MIN_K * 1.4);
+    var k = clampK(Math.min(cam.k, kz));      /* 이미 더 당겨 보는 중이면 그 배율을 지킨다 */
+    flyTo({cx: s.wx - dx * k, cy: s.wy - dy * k, k: k}, 800);
+  }
+  /* 폰에서 목록 카드로 골랐을 때, 지도가 시트 위로 보이도록 한 번 올려 준다 */
+  function revealMap(){
+    if (window.matchMedia('(min-width: 800px)').matches) return false;
+    if (document.body.classList.contains('mapfull')) return false;
+    var r = mapwrap.getBoundingClientRect();
+    var tb = document.querySelector('.topbar');
+    var off = (tb ? Math.round(tb.getBoundingClientRect().height) : 0) + 6;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 640;
+    if (r.top > off + 40 || r.top < off - 2 || r.bottom < vh * 0.4){
+      var y = Math.max(0, (window.pageYOffset || 0) + r.top - off);
+      try{ window.scrollTo({top: y, behavior:'smooth'}); }
+      catch(e){ window.scrollTo(0, y); }
+      return true;
+    }
+    return false;
+  }
+  /* 매장 선택: 상세 시트 + 지도 중앙 이동 + 활성 핀 강조 */
+  function selectShop(id, opts){
+    var s = byId(id);
+    if (!s) return;
+    opts = opts || {};
+    openDetail(id);
+    var tok = ++focusTok;
+    if (opts.reveal && revealMap()){
+      setTimeout(function(){ if (tok === focusTok) panToShop(s); }, 380);
+      return;
+    }
+    panToShop(s);
+  }
+
   /* ---------- filtering ---------- */
   function pool(){ return state.view === 'svc' ? SVC : SHOPS; }
   function hay(s){
@@ -1015,6 +1129,12 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
     var items = [];
     pinByShop = {};
     var band = zoomBand();
+    /* 고른 매장은 어떤 묶음에도 넣지 않고 단독 핀으로 그린다 (활성 핀·말풍선이 가려지지 않게) */
+    var selShop = null;
+    if (state.sel){
+      for (var si = 0; si < list.length; si++) if (list[si].id === state.sel){ selShop = list[si]; break; }
+      if (selShop) list = list.filter(function(x){ return x.id !== selShop.id; });
+    }
     if (band === 'nation' && state.view === 'shop' && list.length >= 20 && !state.q && state.tab === 'list'){      var groups = {}, order = [];
       list.forEach(function(s){
         var k2 = badgeKey(s);
@@ -1097,6 +1217,7 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
       } else merged.push(it0);
     }
     items = merged;
+    if (selShop) items.unshift({kind:'pin', s: selShop, wx: selShop.wx, wy: selShop.wy});
 
     /* pin priority for labels: selected, favourites, then name */
     items.forEach(function(it){ if (it.kind === 'pin') pinByShop[it.s.id] = it; });
@@ -1110,7 +1231,7 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
         el.dataset.id = it.s.id;
         el.style.setProperty('--c', 'var(--pin' + it.s.c + ')');
         el.setAttribute('aria-label', it.s.n);
-        el.innerHTML = '<span class="lbl"><i></i><span class="tx">' + esc(it.s.n) + '</span></span><span class="dot"></span>';
+        el.innerHTML = '<span class="lbl"><i></i><span class="tx">' + esc(it.s.n) + '</span><span class="rg2">' + esc(it.s.r) + '</span></span><span class="dot"></span>';
       } else if (it.kind === 'cluster'){
         el = document.createElement('button');
         el.className = 'cl' + (it.items.length > 9 ? ' big' : '');
@@ -1133,6 +1254,7 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
     pinsEl.appendChild(frag);
     pinItems = items;
     pinsEl.classList.toggle('is-search', !!state.q);
+    pinsEl.classList.toggle('has-sel', !!state.sel);
     /* cache label widths once (single layout pass) */
     pinsEl.classList.add('measuring');
     pinItems.forEach(function(it){
@@ -1185,11 +1307,12 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
       var want = isSel || (!covered && y > 66 && (forceLbl || showLabels || cam.k > 0.12 || isolated(it)));
       if (!want){ lbl.classList.remove('on'); lbl.classList.remove('below'); lbl.style.marginLeft = ''; return; }
       var lw = it.lw || 60, lh = it.lh || 20;
+      var pad = isSel ? 34 : 12;          /* 활성 핀은 크게 그려 라벨을 더 위에 띄운다 */
       var ctrl = [W - 58, H - 145, W, H - 28];
       function rectAt(sh, below){
         return below
-          ? [x - lw / 2 - 2 + sh, y + 9, x + lw / 2 + 2 + sh, y + 11 + lh]
-          : [x - lw / 2 - 2 + sh, y - 12 - lh, x + lw / 2 + 2 + sh, y - 8];
+          ? [x - lw / 2 - 2 + sh, y + pad - 3, x + lw / 2 + 2 + sh, y + pad + lh + 3]
+          : [x - lw / 2 - 2 + sh, y - pad - lh, x + lw / 2 + 2 + sh, y - pad + 4];
       }
       function covers(r, t){ return r[0] < t[2] - 1.5 && r[2] > t[0] + 1.5 && r[1] < t[3] - 1.5 && r[3] > t[1] + 1.5; }
       function placeAt(below, strict){
@@ -1679,7 +1802,7 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
     }
 
     var pin = t.closest('.pin');
-    if (pin){ openDetail(pin.dataset.id); ensureVisible(byId(pin.dataset.id)); return; }
+    if (pin){ selectShop(pin.dataset.id); return; }
 
     var cl = t.closest('.cl');
     if (cl){
@@ -1687,7 +1810,7 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
       if (it){
         var b = bbox(it.items);
         var span = Math.max(b[2] - b[0], b[3] - b[1]) / Math.max(size.w, size.h);
-        if (it.items.length === 1 || span < cam.k * 0.9){ openDetail(it.items[0].id); return; }
+        if (it.items.length === 1 || span < cam.k * 0.9){ selectShop(it.items[0].id); return; }
         flyTo(fit(b, 0.45));
       }
       return;
@@ -1706,25 +1829,21 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
       if (t.closest('a[href]')) return;          /* 카드의 지도·사진·사이트 링크 */
       var s = byId(row.dataset.id);
       if (!s) return;
-      openDetail(s.id);
-      if (t.closest('[data-map]')){
-        var target = Math.min(cam.k, 0.012);
-        flyTo({cx: s.wx, cy: s.wy, k: target});
-      } else ensureVisible(s);
+      selectShop(s.id, {reveal:true});
       return;
     }
 
     var mapBtn = t.closest('[data-map]');
     if (mapBtn){
       var sp = byId(mapBtn.dataset.map);
-      if (sp){ openDetail(sp.id); flyTo({cx: sp.wx, cy: sp.wy, k: Math.min(cam.k, 0.012)}); }
+      if (sp){ selectShop(sp.id, {reveal:true}); }
       return;
     }
 
     var focusBtn = t.closest('[data-act="focus"]');
     if (focusBtn){
       var sf = byId(detailEl.dataset.id);
-      if (sf) flyTo({cx: sf.wx, cy: sf.wy, k: Math.max(cam.k, 0.014)});
+      if (sf) panToShop(sf);
       return;
     }
 
