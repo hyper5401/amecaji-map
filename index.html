@@ -331,6 +331,24 @@ html[data-theme="night"] .pin.sel .lbl .rg2{color:#FF9C94}
   font-size:1.02rem;font-weight:700;color:var(--ink);line-height:1;
 }
 .zctl button:active{background:var(--surf2)}
+
+/* 내 위치 버튼 — 조준점 아이콘 */
+.zctl button svg{width:1.06rem;height:1.06rem;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.zctl button svg .cfill{fill:currentColor;stroke:none}
+.zctl button.busy{opacity:.55}
+.zctl button.found{color:var(--brand)}
+/* 현재 위치 파란 점 마커 */
+.me{position:absolute;left:0;top:0;z-index:9;pointer-events:none;will-change:transform}
+.me .core{position:absolute;left:-.42rem;top:-.42rem;width:.84rem;height:.84rem;border-radius:50%;background:#1A73E8;border:2.5px solid #fff;box-shadow:0 1px 5px rgba(26,115,232,.55),0 0 0 1.5px rgba(26,115,232,.25)}
+.me .pulse{position:absolute;left:-.95rem;top:-.95rem;width:1.9rem;height:1.9rem;border-radius:50%;background:rgba(26,115,232,.28);animation:mepulse 2.2s ease-out infinite}
+@keyframes mepulse{0%{transform:scale(.45);opacity:.9}70%{transform:scale(1.25);opacity:0}100%{transform:scale(1.25);opacity:0}}
+html[data-theme="night"] .me .core{background:#4C9AFF}
+/* 위치 안내 토스트 */
+.maptoast{position:absolute;left:50%;bottom:4.9rem;transform:translateX(-50%) translateY(.4rem);max-width:78%;z-index:12;
+  background:rgba(23,32,48,.92);color:#fff;font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:-.01em;
+  padding:.5rem .78rem;border-radius:.7rem;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maptoast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .mapattr{
   position:absolute;left:.5rem;bottom:.42rem;font-size:.56rem;color:var(--ink2);
   background:var(--surf);opacity:.92;border-radius:.3rem;padding:.1rem .3rem;
@@ -685,11 +703,11 @@ html[data-theme="night"] .newbadge{background:#E8402F}
   vertical-align:middle;position:relative;top:-.06em;
 }
 /* 지도 핀 — 신규 매장은 점선 링 위에 작은 빨간 점 */
-.pin.pw::after{
+.pin.pw:not(.newdone)::after{
   content:'';position:absolute;left:.12rem;top:-.54rem;width:.3rem;height:.3rem;border-radius:50%;
   background:#E5322B;box-shadow:0 0 0 1.3px var(--surf),0 1px 3px rgba(16,24,40,.45);
 }
-.pin.pw.sel::after{left:1.04rem;top:-1.56rem;width:.46rem;height:.46rem}
+.pin.pw:not(.newdone).sel::after{left:1.04rem;top:-1.56rem;width:.46rem;height:.46rem}
 </style>
 <script>
 /* 첫 페인트 전에 지금 시각의 테마를 정해 둔다 (미리보기 선택은 sessionStorage에만) */
@@ -770,7 +788,8 @@ html[data-theme="night"] .newbadge{background:#E8402F}
     </div>
 
 
-    <div class="zctl" role="group" aria-label="지도 확대 축소">
+    <div class="zctl" role="group" aria-label="지도 확대 축소와 내 위치">
+      <button id="locbtn" data-loc="1" aria-label="내 위치" title="내 위치"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.4"></circle><circle class="cfill" cx="12" cy="12" r="1.7"></circle><path d="M12 2.4v3M12 18.6v3M2.4 12h3M18.6 12h3"></path></svg></button>
       <button data-z="in" aria-label="확대">+</button>
       <button data-z="out" aria-label="축소">−</button>
       <button data-z="reset" aria-label="초기 위치" title="초기 위치">⟲</button>
@@ -857,6 +876,19 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
   function isFav(s){ return !!lsGet(favKey(s.id)); }
   function isVis(s){ return !!lsGet(visKey(s.id)); }
 
+  /* ---------- NEW 배지 자동 해제 — 상세 카드를 열어 확인하면 이 브라우저에서 즉시 지운다 ---------- */
+  function newSeen(id){
+    var raw = lsGet('amecaji_seen_new');
+    if (!raw) return false;
+    return (',' + raw + ',').indexOf(',' + id + ',') >= 0;
+  }
+  function markNewSeen(id){
+    var raw = lsGet('amecaji_seen_new') || '';
+    if ((',' + raw + ',').indexOf(',' + id + ',') >= 0) return;
+    lsSet('amecaji_seen_new', raw ? raw + ',' + id : id);
+    lastPinKey = '';   /* 핀 모델을 다시 그려 NEW 점을 즉시 지운다 */
+  }
+
   /* ---------- prepare shops ---------- */
   SHOPS.forEach(function(s){ s.wx = wx(s.ln); s.wy = wy(s.la); });
   SVC.forEach(function(s){ s.wx = wx(s.ln); s.wy = wy(s.la); });
@@ -942,6 +974,7 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
     MIN_K = 0.009;
     if (geo) geo.classList.remove('is-off');
     if (pinsEl && mapwrap && pinsEl.parentNode !== mapwrap) mapwrap.appendChild(pinsEl);
+    if (meEl && mapwrap && meEl.parentNode !== mapwrap) mapwrap.appendChild(meEl);
     var ma = $('.mapattr');
     if (ma) ma.textContent = '경계 Natural Earth · 도로 © OpenStreetMap';
     camAuto = true;
@@ -1323,7 +1356,7 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
       var el;
       if (it.kind === 'pin'){
         el = document.createElement('button');
-        el.className = 'pin' + (it.s.pw ? ' pw' : '') + (state.sel === it.s.id ? ' sel' : '');
+        el.className = 'pin' + (it.s.pw ? ' pw' : '') + (it.s.pw && newSeen(it.s.id) ? ' newdone' : '') + (state.sel === it.s.id ? ' sel' : '');
         el.dataset.id = it.s.id;
         el.style.setProperty('--c', 'var(--pin' + catOf(it.s) + ')');
         el.setAttribute('aria-label', it.s.n);
@@ -1365,6 +1398,7 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
   function placePins(){
     var W = size.w, H = size.h, taken = [], spots = [], showLabels = cam.k <= 0.024, forceLbl = !!state.q;
     var sel = state.sel;
+    placeMe(W, H);
 
     /* pass 1: positions of every marker + keep-out zones for clusters/badges */
     pinItems.forEach(function(it){
@@ -1601,7 +1635,7 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
         + '<div class="ch">' + ICON[catOf(s)] + '</div>'
         + '<div class="rmain">'
         + '<div class="rtop"><span class="nm">' + esc(s.n) + '</span>'
-        + (s.pw ? '<span class="newbadge" title="2026-12-16 새로 추가">NEW</span>' : '')
+        + (s.pw && !newSeen(s.id) ? '<span class="newbadge" title="2026-12-16 새로 추가">NEW</span>' : '')
         + '<span class="mk">'
         + '<button class="m' + (fav ? ' on' : '') + '" data-fav="' + s.id + '" aria-pressed="' + fav + '" aria-label="찜">'
         + '<svg viewBox="0 0 24 24"><path d="M12 20.5 5 13.6a4.6 4.6 0 0 1 6.5-6.5l.5.5.5-.5A4.6 4.6 0 0 1 19 13.6z"/></svg></button>'
@@ -1757,6 +1791,57 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
     lsSet(catKey(id), String(cat));
     lastPinKey = "";
   }
+  /* ---------- 내 위치 (GPS) ---------- */
+  var LOC_K = 182.8125 / Math.pow(2, 15.5);      /* 줌 15.5 */
+  var meEl = null, toastEl = null, toastTmr = null;
+  function ensureMe(){
+    if (meEl) return meEl;
+    meEl = document.createElement('div');
+    meEl.className = 'me'; meEl.hidden = true;
+    meEl.innerHTML = '<span class="pulse"></span><span class="core"></span>';
+    if (mapwrap) mapwrap.appendChild(meEl);
+    return meEl;
+  }
+  function mapToast(txt){
+    if (!toastEl){
+      toastEl = document.createElement('div');
+      toastEl.className = 'maptoast';
+      (mapwrap || document.body).appendChild(toastEl);
+    }
+    toastEl.textContent = txt;
+    toastEl.classList.add('on');
+    clearTimeout(toastTmr);
+    toastTmr = setTimeout(function(){ toastEl.classList.remove('on'); }, 2800);
+  }
+  function placeMe(W, H){
+    if (!state.me){ if (meEl) meEl.hidden = true; return; }
+    var el = ensureMe();
+    var x = (state.me.wx - cam.cx) / cam.k + W / 2;
+    var y = (state.me.wy - cam.cy) / cam.k + H / 2;
+    var off = (x < -60 || x > W + 60 || y < -60 || y > H + 60);
+    el.hidden = false;
+    el.style.display = off ? 'none' : 'block';
+    el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+  }
+  function locateMe(){
+    if (!navigator.geolocation){ mapToast('이 브라우저에서는 위치를 사용할 수 없어요'); return; }
+    var btn = $('#locbtn');
+    if (btn){ btn.classList.add('busy'); btn.classList.remove('found'); }
+    var done = function(){ if (btn) btn.classList.remove('busy'); };
+    navigator.geolocation.getCurrentPosition(function(pos){
+      done();
+      var la = pos.coords.latitude, ln = pos.coords.longitude;
+      state.me = { la: la, ln: ln, wx: wx(ln), wy: wy(la) };
+      ensureMe();
+      flyTo({ cx: state.me.wx, cy: state.me.wy, k: clampK(LOC_K) }, 700);
+      if (btn) btn.classList.add('found');
+      mapToast('현재 위치를 지도에 표시했어요');
+    }, function(err){
+      done();
+      mapToast(err && err.code === 1 ? '위치 권한을 허용하면 내 위치를 볼 수 있어요' : '지금은 위치를 가져올 수 없어요. 잠시 후 다시 시도해 주세요');
+    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 });
+  }
+
   function showStat(txt){
     var el = $("#destat");
     if (el) el.textContent = txt;
@@ -1801,7 +1886,7 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
       '<div class="grab"></div>'
       + '<div class="dhead"><div class="ch" style="--c:var(--pin' + catOf(s) + ')">' + ICON[catOf(s)] + '</div>'
       + '<div style="min-width:0"><div class="rmeta"><span class="dot" style="--c:var(--pin' + catOf(s) + ')"></span><span>' + esc(CATS[catOf(s)].label) + ' · ' + esc(rLabel(s)) + '</span></div>'
-      + '<h2 id="dname">' + esc(s.n) + (s.pw ? '<span class="newbadge lg" title="피클 웹 발굴 · 2026-12-16 새로 추가">NEW</span>' : '') + '</h2>'
+      + '<h2 id="dname">' + esc(s.n) + (s.pw && !newSeen(s.id) ? '<span class="newbadge lg" title="피클 웹 발굴 · 2026-12-16 새로 추가">NEW</span>' : '') + '</h2>'
       + '</div>'
       + '<button class="dclose" id="dclose" aria-label="닫기">✕</button></div>'
       + '<p class="daddr">' + esc(s.a) + '</p>'
@@ -1823,6 +1908,8 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
       + '<p class="dnote">' + (s.u ? '내 네이버 저장 리스트' : (s.pw ? '피클 웹 발굴 · 2026-12-16 새로 추가, 지도·영업 상태 확인' : '피클이 웹에서 찾아 추가'))
       + (s.sl && !s.pw ? ' · ' + esc(s.sl) : '')
       + '<br><a href="prompt:아메카지 매장 지도에서 방금 연 매장 정보를 고쳐 주세요">정보가 달라졌나요? 피클에게 알리기</a></p>';
+    /* 첫 열람: 이 순간 확인으로 기록(상세 카드에는 이번에만 NEW가 보인다) */
+    if (s.pw) markNewSeen(s.id);
     detailEl.dataset.id = id;
     detailEl.classList.add('on');
     positionDetail();
@@ -1906,6 +1993,9 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
 
     var tb = t.closest('[data-tab]');
     if (tb){ setTab(tb.dataset.tab); return; }
+
+    var lb = t.closest('[data-loc]');
+    if (lb){ locateMe(); return; }
 
     var zb = t.closest('[data-z]');
     if (zb){
