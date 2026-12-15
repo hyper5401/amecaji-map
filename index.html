@@ -669,6 +669,27 @@ html[data-theme="night"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) 
 }
 .pwchip.sm{margin:0 0 0 .34rem;font-size:.58rem;padding:.02rem .34rem;vertical-align:.08rem}
 .rrow .pwchip.sm{flex:0 0 auto}
+
+/* ================= 신규(NEW) 배지 — 2026-12-16 피클 웹 발굴 75곳 ================= */
+.newbadge{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  margin:.1rem 0 0 .32rem;padding:.12rem .36rem .1rem;
+  font-family:var(--sans);font-size:.56rem;font-weight:900;letter-spacing:.02em;line-height:1;
+  color:#fff;background:#E5322B;border-radius:.3rem;
+  box-shadow:0 1px 2px rgba(229,50,43,.32),inset 0 1px 0 rgba(255,255,255,.22);
+}
+html[data-theme="night"] .newbadge{background:#E8402F}
+/* 상세 카드 — 이름 바로 뒤에 나란히 */
+.newbadge.lg{
+  margin:0 0 0 .42rem;padding:.14rem .44rem .12rem;font-size:.62rem;border-radius:.32rem;
+  vertical-align:middle;position:relative;top:-.06em;
+}
+/* 지도 핀 — 신규 매장은 점선 링 위에 작은 빨간 점 */
+.pin.pw::after{
+  content:'';position:absolute;left:.12rem;top:-.54rem;width:.3rem;height:.3rem;border-radius:50%;
+  background:#E5322B;box-shadow:0 0 0 1.3px var(--surf),0 1px 3px rgba(16,24,40,.45);
+}
+.pin.pw.sel::after{left:1.04rem;top:-1.56rem;width:.46rem;height:.46rem}
 </style>
 <script>
 /* 첫 페인트 전에 지금 시각의 테마를 정해 둔다 (미리보기 선택은 sessionStorage에만) */
@@ -1580,7 +1601,7 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
         + '<div class="ch">' + ICON[catOf(s)] + '</div>'
         + '<div class="rmain">'
         + '<div class="rtop"><span class="nm">' + esc(s.n) + '</span>'
-        + (s.pw ? '<span class="pwchip sm">피클 발굴</span>' : '')
+        + (s.pw ? '<span class="newbadge" title="2026-12-16 새로 추가">NEW</span>' : '')
         + '<span class="mk">'
         + '<button class="m' + (fav ? ' on' : '') + '" data-fav="' + s.id + '" aria-pressed="' + fav + '" aria-label="찜">'
         + '<svg viewBox="0 0 24 24"><path d="M12 20.5 5 13.6a4.6 4.6 0 0 1 6.5-6.5l.5.5.5-.5A4.6 4.6 0 0 1 19 13.6z"/></svg></button>'
@@ -1780,8 +1801,7 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
       '<div class="grab"></div>'
       + '<div class="dhead"><div class="ch" style="--c:var(--pin' + catOf(s) + ')">' + ICON[catOf(s)] + '</div>'
       + '<div style="min-width:0"><div class="rmeta"><span class="dot" style="--c:var(--pin' + catOf(s) + ')"></span><span>' + esc(CATS[catOf(s)].label) + ' · ' + esc(rLabel(s)) + '</span></div>'
-      + '<h2 id="dname">' + esc(s.n) + '</h2>'
-      + (s.pw ? '<span class="pwchip">피클 웹 발굴</span>' : '')
+      + '<h2 id="dname">' + esc(s.n) + (s.pw ? '<span class="newbadge lg" title="피클 웹 발굴 · 2026-12-16 새로 추가">NEW</span>' : '') + '</h2>'
       + '</div>'
       + '<button class="dclose" id="dclose" aria-label="닫기">✕</button></div>'
       + '<p class="daddr">' + esc(s.a) + '</p>'
@@ -1800,7 +1820,7 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
       + '<span class="destat" id="destat"></span></div>'
       + '<textarea class="dejson" id="dejson" readonly hidden></textarea>'
       + '</div>'
-      + '<p class="dnote">' + (s.u ? '내 네이버 저장 리스트' : (s.pw ? '피클 웹 발굴 · 2026-12-16 지도·영업 상태 확인' : '피클이 웹에서 찾아 추가'))
+      + '<p class="dnote">' + (s.u ? '내 네이버 저장 리스트' : (s.pw ? '피클 웹 발굴 · 2026-12-16 새로 추가, 지도·영업 상태 확인' : '피클이 웹에서 찾아 추가'))
       + (s.sl && !s.pw ? ' · ' + esc(s.sl) : '')
       + '<br><a href="prompt:아메카지 매장 지도에서 방금 연 매장 정보를 고쳐 주세요">정보가 달라졌나요? 피클에게 알리기</a></p>';
     detailEl.dataset.id = id;
