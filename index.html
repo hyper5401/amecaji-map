@@ -1994,6 +1994,7 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
       var data = changedList();
       var txt = data.length ? JSON.stringify(data, null, 1) : '[]';
       var box = $('#dejson');
+      if (box){ box.hidden = false; box.value = txt; }   /* 길게 눌러 복사할 수 있게 늘 보여 준다 */
       var fallback = function(){ if (box){ box.hidden = false; box.value = txt; } showStat('아래 칸의 내용을 복사하세요'); };
       try{
         if (navigator.clipboard && navigator.clipboard.writeText){
