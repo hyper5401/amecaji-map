@@ -1771,15 +1771,20 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
     if (t.closest('#pillSrc')){ openPop('src', t.closest('#pillSrc')); return; }
 
     if (t.closest('#pillClear')){
+      var wasUSc = state.reg === '해외-미국';
       state.cat = -1; state.reg = '전체'; state.src = 'all'; state.q = ''; $('#q').value = '';
-      closePop(); renderList(); render(); return;
+      closePop(); renderList(); render();
+      if (wasUSc){ camAuto = true; flyTo(preset(state.area === 'nation' ? 'nation' : 'seoul')); }
+      return;
     }
 
     var pc = t.closest('[data-cat]');
     if (pc && pc.closest('#pop')){ state.cat = parseInt(pc.dataset.cat, 10); closePop(); renderList(); render(); return; }
     var pr = t.closest('[data-reg]');
     if (pr && pr.closest('#pop')){
+      var wasUS = state.reg === '해외-미국';
       state.reg = pr.dataset.reg; closePop(); renderList(); render();
+      if (state.reg !== '해외-미국' && wasUS){ camAuto = true; flyTo(preset(state.area === 'nation' ? 'nation' : 'seoul')); }
       if (state.reg === '해외-미국' && TILES_ON && LMAP){
         var us = SHOPS.filter(function(x){ return x.r === '해외-미국'; });
         if (us.length){
@@ -1871,10 +1876,13 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
 
     if (t.closest('#dclose')){ closeDetail(); return; }
     if (t.closest('#resetall')){
+      var wasUSr = state.reg === '해외-미국';
       state.cat = -1; state.reg = '전체'; state.src = 'all'; state.q = ''; state.tab = 'list';
       $('#q').value = '';
       $$('.subtabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === 'list'); });
-      renderList(); render(); return;
+      renderList(); render();
+      if (wasUSr){ camAuto = true; flyTo(preset(state.area === 'nation' ? 'nation' : 'seoul')); }
+      return;
     }
     if (t.closest('#mapfs')){ toggleFull(); return; }
 
