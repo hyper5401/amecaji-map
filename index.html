@@ -593,6 +593,11 @@ body.mapfull .mapattr{font-size:.6rem}
   .brand .bt{font-size:.88rem}
   .tabs .tab{padding:.26rem .4rem;font-size:.71rem}
 }
+/* 아주 좁은 폰 + 특대 글자: 탭 3개(지도 · 수선·공방 · 매거진)가 한 줄에 들어가게 */
+@media (max-width: 380px){
+  html[data-ts="19"] .tabs .tab{padding:.22rem .32rem}
+  html[data-ts="19"] .tabs .tab.magtab{padding:.22rem .28rem}
+}
 
 /* ================= 매장 링크 줄 (카드·상세 시트) ================= */
 .rlinks{display:flex;flex-wrap:wrap;gap:.28rem;margin-top:.42rem}
