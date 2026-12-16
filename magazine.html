@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Lot.76 ARCHIVE — 한국 아메카지 장소 매거진</title>
+<style>
+/* 자체 호스팅 웹폰트 (Noto CJK OFL, 이 페이지에 쓰인 글자만 서브셋) */
+@font-face{font-family:'Lot76 Serif';src:url('fonts/lot76-serif.woff') format('woff');
+  font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Lot76 Sans';src:url('fonts/lot76-sans.woff') format('woff');
+  font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Lot76 Mono';src:url('fonts/lot76-mono.woff') format('woff');
+  font-weight:400;font-style:normal;font-display:block}
+:root{
+  --fs:15px;
+  --paper:#FAF7F1; --paper2:#F2ECE0; --card:#FFFFFF;
+  --ink:#17130E; --ink2:#5D5546; --ink3:#8C8271;
+  --line:#E6DDCB; --line2:#F0E9DC;
+  --mustard:#BF8A2C; --mustard2:#E8D3A8; --terra:#A8502C;
+  --denim:#2B3D5B; --olive:#4F5437;
+  --serif:'Lot76 Serif','Noto Serif CJK KR','Noto Serif KR','Nanum Myeongjo',Georgia,serif;
+  --sans:'Lot76 Sans','Noto Sans CJK KR','Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',system-ui,sans-serif;
+  --mono:'Lot76 Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:1rem;line-height:1.74;letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.03em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ───────── 상단 바 ───────── */
+.top{position:sticky;top:0;z-index:40;background:rgba(250,247,241,.95);
+  -webkit-backdrop-filter:saturate(160%) blur(10px);backdrop-filter:saturate(160%) blur(10px);
+  border-bottom:1px solid var(--line)}
+.topin{max-width:var(--max);margin:0 auto;padding:.5rem 1.1rem;
+  display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.logo{display:flex;align-items:baseline;gap:.45rem;flex-shrink:0}
+.logo b{font-family:var(--serif);font-size:1.16rem;font-weight:800;letter-spacing:-.04em}
+.logo span{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;color:var(--ink3)}
+.tabs{display:flex;gap:.35rem;margin-left:auto;order:2}
+.tab{display:inline-flex;align-items:center;gap:.32rem;padding:.34rem .72rem;border-radius:2rem;
+  border:1px solid var(--line);background:#fff;font-size:.82rem;font-weight:600;color:var(--ink2);
+  white-space:nowrap;transition:.16s}
+.tab:hover{border-color:var(--ink3);color:var(--ink)}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#FBF7EE}
+.tab .ext{font-size:.72rem;opacity:.65}
+.fs{display:flex;align-items:center;gap:.1rem;order:3;border:1px solid var(--line);
+  border-radius:2rem;padding:.12rem;background:#fff}
+.fs span{margin:0 .3rem 0 .45rem;font-size:.62rem;font-family:var(--mono);letter-spacing:.1em;color:var(--ink3)}
+.fs button{width:1.55rem;height:1.55rem;border-radius:50%;font-family:var(--serif);
+  font-weight:700;line-height:1;color:var(--ink3);display:grid;place-items:center}
+.fs button[aria-pressed="true"]{background:var(--ink);color:#FBF7EE}
+.fs button:hover{color:var(--ink)}
+
+/* ───────── 마스트헤드 ───────── */
+.mast{max-width:var(--max);margin:0 auto;padding:1.9rem 1.1rem .6rem;scroll-margin-top:4.8rem}
+.rank{scroll-margin-top:4.4rem}
+.kicker{display:flex;align-items:center;gap:.5rem;font-family:var(--mono);
+  font-size:.68rem;letter-spacing:.15em;color:var(--mustard);text-transform:uppercase}
+.kicker .bar{width:1.6rem;height:1px;background:var(--mustard);display:inline-block}
+.mast h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,5.6vw,3.6rem);line-height:1.15;
+  letter-spacing:-.02em;margin:.55rem 0 .7rem}
+.mast .deck{max-width:46rem;color:var(--ink2);font-size:1rem;line-height:1.8}
+.mastmeta{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:1rem;padding-top:.7rem;
+  border-top:1px solid var(--line);font-family:var(--mono);font-size:.7rem;
+  letter-spacing:.06em;color:var(--ink3)}
+
+/* ───────── 히어로 ───────── */
+.hero{max-width:var(--max);margin:0 auto;padding:1.1rem 1.1rem 2.2rem;
+  display:grid;grid-template-columns:1.04fr .96fr;gap:1.5rem;align-items:stretch}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding-top:.3rem}
+.badges{display:flex;flex-wrap:wrap;gap:.32rem;margin-bottom:.8rem}
+.hero h2{font-family:var(--serif);font-size:clamp(2.1rem,4.6vw,3.1rem);line-height:1.06;
+  letter-spacing:-.025em}
+.hero h2 .en{display:block;font-family:var(--mono);font-size:.7rem;font-weight:500;
+  letter-spacing:.28em;color:var(--ink3);margin-top:.5rem}
+.hero .lead{margin-top:.9rem;font-size:1.02rem;line-height:1.82;color:var(--ink2)}
+.hero .lead b{color:var(--ink);font-weight:700}
+.hero-points{margin-top:1rem;border-top:1px solid var(--line)}
+.hero-points li{display:flex;gap:.6rem;padding:.5rem 0;border-bottom:1px solid var(--line2);
+  font-size:.88rem;line-height:1.6}
+.hero-points li .lb{flex:0 0 3.6rem;font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;
+  color:var(--mustard);padding-top:.28rem;text-transform:uppercase}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.15rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1rem;border-radius:2px;
+  font-size:.86rem;font-weight:700;border:1px solid var(--ink);transition:.16s;line-height:1.2}
+.btn.primary{background:var(--ink);color:#FBF7EE}
+.btn.primary:hover{background:#2C2418}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#FBF7EE}
+.btn.sm{padding:.42rem .75rem;font-size:.78rem}
+
+.hero-art{position:relative;border-radius:3px;overflow:hidden;border:1px solid var(--line);
+  min-height:19rem;background:#243352;isolation:isolate}
+.hero-art .plate{position:absolute;top:.7rem;left:.8rem;font-family:var(--mono);font-size:.6rem;
+  letter-spacing:.16em;color:rgba(255,255,255,.72);z-index:3}
+.hero-art .art{position:absolute;inset:0;width:100%;height:100%}
+.hero-art .hghost{position:absolute;left:.7rem;bottom:2.1rem;z-index:2;font-family:var(--serif);
+  font-weight:800;font-size:clamp(2.6rem,6vw,4.2rem);line-height:.92;letter-spacing:-.04em;
+  color:rgba(255,255,255,.16);text-transform:uppercase}
+.hero-art .cap{position:absolute;left:.8rem;right:.8rem;bottom:.7rem;z-index:3;
+  display:flex;justify-content:space-between;gap:.6rem;font-family:var(--mono);
+  font-size:.58rem;letter-spacing:.12em;color:rgba(255,255,255,.7)}
+.hero-art .stamp{position:absolute;right:.9rem;top:.8rem;z-index:3;font-family:var(--mono);
+  font-size:.56rem;letter-spacing:.14em;color:#F0E2C2;border:1px solid rgba(240,226,194,.5);
+  padding:.2rem .4rem;line-height:1.3;text-align:center}
+
+/* ───────── 커버 아트 (직접 그린 도판) ───────── */
+.cover{position:relative;height:10.6rem;overflow:hidden;border-bottom:1px solid var(--line);
+  isolation:isolate}
+.cover::before,.hero-art::before,.sheet .mcover::before{content:"";position:absolute;inset:0;z-index:1}
+.cover .ghost{position:absolute;left:.75rem;bottom:.45rem;z-index:2;
+  font-family:var(--serif);font-weight:800;font-size:1.85rem;line-height:.94;
+  letter-spacing:-.03em;text-transform:uppercase;color:rgba(255,255,255,.24);max-width:92%}
+.cover .figcap{position:absolute;right:.7rem;bottom:.55rem;z-index:2;font-family:var(--mono);
+  font-size:.54rem;letter-spacing:.12em;color:rgba(255,255,255,.62);text-align:right;max-width:50%}
+.cover .plate{position:absolute;left:.7rem;top:.6rem;z-index:2;font-family:var(--mono);
+  font-size:.54rem;letter-spacing:.16em;color:rgba(255,255,255,.66)}
+.cover .cflags{position:absolute;right:.6rem;top:.6rem;z-index:3;display:flex;gap:.25rem}
+
+.fig-denim{background:linear-gradient(158deg,#34496F 0%,#21304A 55%,#16223A 100%)}
+.fig-denim::before{background-image:
+  repeating-linear-gradient(116deg,rgba(255,255,255,.15) 0 1px,transparent 1px 4px),
+  repeating-linear-gradient(64deg,rgba(0,0,0,.20) 0 1px,transparent 1px 7px)}
+.fig-olive{background:linear-gradient(152deg,#61653E 0%,#4A4E30 55%,#2B2E1C 100%)}
+.fig-olive::before{background-image:
+  repeating-linear-gradient(44deg,rgba(255,255,255,.12) 0 1px,transparent 1px 6px),
+  repeating-linear-gradient(-44deg,rgba(0,0,0,.22) 0 1px,transparent 1px 6px)}
+.fig-leather{background:linear-gradient(150deg,#7C4B2D 0%,#54301C 55%,#341C11 100%)}
+.fig-leather::before{background-image:radial-gradient(rgba(255,255,255,.15) 1px,transparent 1.7px);
+  background-size:9px 9px}
+.fig-mustard{background:linear-gradient(150deg,#C99231 0%,#A1711C 55%,#7A5210 100%)}
+.fig-mustard::before{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 6px)}
+.fig-archive{background:linear-gradient(150deg,#E0D6C1 0%,#C7B99D 60%,#A9977A 100%)}
+.fig-archive::before{background-image:radial-gradient(rgba(0,0,0,.13) 1px,transparent 1.6px);
+  background-size:7px 7px;opacity:.7}
+.fig-archive .ghost,.fig-paper .ghost{color:rgba(23,19,14,.26)}
+.fig-archive .figcap,.fig-paper .figcap,.fig-archive .plate,.fig-paper .plate{color:rgba(23,19,14,.55)}
+.fig-paper{background:linear-gradient(150deg,#F1E9D9 0%,#E3D8C1 60%,#D3C5A9 100%)}
+.fig-paper::before{background-image:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 5px),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 5px)}
+.fig-ink{background:linear-gradient(150deg,#332E27 0%,#1E1A15 55%,#100D0A 100%)}
+.fig-ink::before{background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.6px);
+  background-size:8px 8px}
+.cover .strip{position:absolute;left:0;top:0;bottom:0;width:10px;z-index:2;
+  background:var(--terra);opacity:.85}
+.cover .strip.b{background:var(--mustard2);opacity:.7}
+
+/* ───────── 섹션 헤더 ───────── */
+.sec{max-width:var(--max);margin:0 auto;padding:0 1.1rem}
+.rank{background:#17130E;color:#F5EFE2;margin-top:.4rem;padding:2.1rem 0 2.3rem}
+.rank .sec{padding:0 1.1rem}
+.sechead{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.sechead .no{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;color:var(--mustard)}
+.sechead h2{font-family:var(--serif);font-size:clamp(1.35rem,3vw,1.85rem);letter-spacing:-.025em}
+.sechead .en{font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;opacity:.5;margin-left:auto}
+.rank .sechead h2{color:#F7F1E4}
+.rank .sechead .en{opacity:.42}
+.ranklist{border-top:1px solid rgba(245,239,226,.16)}
+.rankrow{width:100%;display:grid;grid-template-columns:2.6rem minmax(8rem,15rem) 1fr 1.4rem;
+  gap:.9rem;align-items:center;text-align:left;padding:.85rem .2rem;
+  border-bottom:1px solid rgba(245,239,226,.13);transition:.16s}
+.rankrow:hover{background:rgba(245,239,226,.05)}
+.rankrow .num{font-family:var(--serif);font-style:italic;font-size:1.5rem;line-height:1;
+  color:var(--mustard);letter-spacing:-.03em}
+.rankrow .nm{font-family:var(--serif);font-size:1.02rem;font-weight:700;letter-spacing:-.02em;
+  display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap}
+.rankrow .nm i{font-style:normal;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;
+  color:rgba(245,239,226,.5)}
+.rankrow .ln{font-size:.85rem;line-height:1.55;color:rgba(245,239,226,.72)}
+.rankrow .ar{font-size:.9rem;color:rgba(245,239,226,.45);text-align:right}
+.ranknote{margin-top:.9rem;font-size:.72rem;line-height:1.7;color:rgba(245,239,226,.45)}
+
+/* ───────── 피드 ───────── */
+.feed{padding:2.3rem 0 1rem}
+.themebar{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1.9rem}
+.themebar a{display:inline-flex;align-items:center;gap:.4rem;padding:.34rem .7rem;
+  border:1px solid var(--line);background:#fff;border-radius:2rem;font-size:.78rem;
+  font-weight:600;color:var(--ink2);transition:.16s}
+.themebar a b{font-family:var(--mono);font-size:.64rem;color:var(--mustard)}
+.themebar a:hover{border-color:var(--ink);color:var(--ink)}
+.theme{padding-top:1.4rem;margin-top:1.4rem;border-top:1px solid var(--line);scroll-margin-top:5.2rem}
+.theme:first-of-type{padding-top:0;margin-top:0;border-top:0}
+.themehead{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap;margin-bottom:.35rem}
+.themehead h3{font-family:var(--serif);font-size:1.3rem;letter-spacing:-.025em}
+.themehead .cnt{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;color:var(--mustard)}
+.themehead .en{margin-left:auto;font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:var(--ink3)}
+.themedeck{margin-bottom:1rem;color:var(--ink2);font-size:.88rem;line-height:1.72;max-width:44rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding-bottom:1.2rem}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:2px;overflow:hidden;
+  text-align:left;width:100%;display:flex;flex-direction:column;
+  transition:transform .18s,border-color .18s,box-shadow .18s;cursor:pointer}
+.card:hover{transform:translateY(-3px);border-color:#CDBEA3;
+  box-shadow:0 10px 26px -14px rgba(60,45,20,.4)}
+.card:focus-visible{outline:2px solid var(--mustard);outline-offset:2px}
+.cbody{padding:.85rem .9rem 1rem;display:flex;flex-direction:column;gap:.34rem;flex:1}
+.cmeta{display:flex;align-items:center;gap:.35rem;font-family:var(--mono);font-size:.72rem;
+  letter-spacing:.1em;color:var(--ink3);text-transform:uppercase}
+.cmeta .dot{opacity:.5}
+.cname{font-family:var(--serif);font-size:1.12rem;letter-spacing:-.02em;line-height:1.3}
+.cdeck{font-size:.83rem;line-height:1.62;color:var(--ink2)}
+.cfoot{margin-top:auto;padding-top:.55rem;display:flex;align-items:center;gap:.4rem;
+  flex-wrap:wrap;border-top:1px solid var(--line2)}
+.ctags{font-size:.74rem;color:var(--ink3);letter-spacing:.01em}
+.csrc{margin-top:.5rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.02em;color:var(--ink3);
+  display:flex;gap:.3rem;align-items:center}
+.csrc .lb{color:var(--mustard);flex:0 0 auto}
+.badge{display:inline-flex;align-items:center;gap:.22rem;padding:.12rem .42rem;border-radius:2px;
+  font-size:.66rem;font-weight:700;letter-spacing:.02em;line-height:1.5}
+
+/* 지도로 이어지는 카드 (빈칸 채움 · 지도 그래픽 포함) */
+.note{border:1px solid var(--line);background:#fff;overflow:hidden;position:relative;
+  display:flex;flex-direction:column;isolation:isolate}
+.note::before{content:attr(data-total);position:absolute;right:.4rem;top:.2rem;z-index:0;
+  font-family:var(--serif);font-weight:800;font-size:5.6rem;line-height:1;letter-spacing:-.06em;
+  color:rgba(191,138,44,.14);pointer-events:none}
+.mapart{position:relative;flex:0 0 auto;height:10.6rem;overflow:hidden;
+  background:
+    linear-gradient(rgba(23,19,14,.06) 1px,transparent 1px) 0 0/100% 22px,
+    linear-gradient(90deg,rgba(23,19,14,.06) 1px,transparent 1px) 0 0/22px 100%,
+    linear-gradient(150deg,#F3ECDD 0%,#E7DCC6 100%)}
+.mapart::before{content:"";position:absolute;left:-10%;top:22%;width:120%;height:10px;
+  background:rgba(191,138,44,.28);transform:rotate(-9deg)}
+.mapart::after{content:"";position:absolute;left:38%;top:-10%;width:9px;height:130%;
+  background:rgba(23,19,14,.10);transform:rotate(7deg)}
+.mapart .pin{position:absolute;left:50%;top:48%;width:14px;height:14px;margin:-7px 0 0 -7px;
+  background:var(--terra);border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  box-shadow:0 0 0 4px rgba(168,80,44,.18),0 0 0 12px rgba(168,80,44,.08)}
+.mapart .mcap{position:absolute;left:.7rem;bottom:.55rem;font-family:var(--mono);font-size:.56rem;
+  letter-spacing:.14em;color:var(--ink3)}
+.mapart .mcap b{color:var(--terra)}
+.nbody{position:relative;z-index:1;padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.28rem;flex:1}
+.nbody .nk{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;color:var(--mustard);
+  text-transform:uppercase}
+.nbody .nt{font-family:var(--serif);font-size:1.02rem;line-height:1.5;letter-spacing:-.02em;font-weight:700}
+.nbody .nd{font-size:.8rem;line-height:1.65;color:var(--ink2)}
+.nbody .nl{margin-top:auto;padding-top:.5rem;font-size:.78rem;font-weight:700;
+  color:var(--ink);border-bottom:1px solid var(--ink);align-self:flex-start}
+.note.span2{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.note.span2 .mapart{height:100%}
+.note.span2 .nt{font-size:1.4rem;line-height:1.38}
+.note.span2 .nbody{padding:1.1rem 1.3rem;justify-content:center}
+.note.span2 .nl{margin-top:.7rem}
+@media(max-width:720px){.note.span2{grid-column:span 1;display:flex;flex-direction:column}
+  .note.span2 .mapart{height:9.4rem}}
+@media(max-width:720px){.note.span2{grid-column:span 1}}
+.badge.new{background:var(--terra);color:#fff}
+.badge.blog{background:#26364F;color:#fff}
+.badge.src{background:var(--paper2);color:var(--ink2);border:1px solid var(--line)}
+
+/* ───────── 푸터 ───────── */
+.foot{margin-top:2.2rem;background:#17130E;color:rgba(245,239,226,.62);padding:2.1rem 0 2.6rem}
+.foot .sec{padding:0 1.1rem}
+.foot .fm{font-family:var(--serif);font-size:1.15rem;color:#F5EFE2;letter-spacing:-.03em}
+.foot .fm span{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:var(--mustard);
+  margin-left:.4rem;vertical-align:middle}
+.foot p{margin-top:.7rem;font-size:.76rem;line-height:1.85;max-width:52rem}
+.foot .fine{margin-top:1.1rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;
+  color:rgba(245,239,226,.35)}
+
+/* ───────── 모달 ───────── */
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(20,16,12,.5);
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:81;left:50%;top:50%;transform:translate(-50%,-46%);
+  width:min(740px,94vw);max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:var(--card);border-radius:4px;box-shadow:0 30px 90px rgba(0,0,0,.45);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .24s cubic-bezier(.2,.8,.3,1)}
+.sheet.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.sheet .mcover{position:relative;height:11rem;overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--line)}
+.sheet .mcover .ghost{position:absolute;left:1rem;bottom:.7rem;z-index:2;font-family:var(--serif);
+  font-weight:800;font-size:2.2rem;line-height:.95;letter-spacing:-.03em;text-transform:uppercase;
+  color:rgba(255,255,255,.24)}
+.sheet .mcover .plate{position:absolute;left:1rem;top:.8rem;z-index:2;font-family:var(--mono);
+  font-size:.58rem;letter-spacing:.16em;color:rgba(255,255,255,.7)}
+.sheet .mcover .figcap{position:absolute;right:1rem;bottom:.8rem;z-index:2;font-family:var(--mono);
+  font-size:.55rem;letter-spacing:.12em;color:rgba(255,255,255,.62)}
+.xclose{position:absolute;right:.6rem;top:.6rem;z-index:5;width:2rem;height:2rem;border-radius:50%;
+  background:rgba(20,16,12,.55);color:#fff;font-size:.9rem;display:grid;place-items:center;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.xclose:hover{background:rgba(20,16,12,.8)}
+.mbody{padding:1.15rem 1.2rem 1.5rem}
+.mbody .mkick{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;color:var(--mustard);
+  text-transform:uppercase}
+.mbody h2{font-family:var(--serif);font-size:1.75rem;line-height:1.16;letter-spacing:-.02em;
+  margin:.3rem 0 .5rem}
+.mbody h2 small{display:block;font-family:var(--mono);font-size:.62rem;font-weight:500;
+  letter-spacing:.24em;color:var(--ink3);margin-top:.4rem}
+.mbadges{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.85rem}
+.maddr{display:flex;gap:.45rem;align-items:flex-start;font-size:.84rem;line-height:1.65;
+  color:var(--ink2);padding:.6rem .7rem;background:var(--paper);border:1px solid var(--line2);
+  border-radius:2px}
+.maddr .pb{color:var(--terra);flex:0 0 auto}
+.mintro{margin-top:.95rem;font-size:.92rem;line-height:1.86}
+.mh{display:flex;align-items:center;gap:.5rem;margin:1.35rem 0 .55rem;
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;color:var(--ink3);
+  text-transform:uppercase}
+.mh::after{content:"";flex:1;height:1px;background:var(--line)}
+.mpoints li{display:flex;gap:.55rem;padding:.4rem 0;border-bottom:1px dashed var(--line2);
+  font-size:.85rem;line-height:1.66}
+.mpoints li .d{flex:0 0 .32rem;height:.32rem;margin-top:.55rem;background:var(--mustard);
+  border-radius:50%}
+.mlinks{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
+.mlink{display:inline-flex;align-items:center;gap:.32rem;padding:.42rem .7rem;border-radius:2px;
+  border:1px solid var(--line);background:#fff;font-size:.78rem;font-weight:600;color:var(--ink2);
+  transition:.16s}
+.mlink:hover{border-color:var(--ink);color:var(--ink);background:var(--paper)}
+.mlink.primary{background:var(--ink);border-color:var(--ink);color:#FBF7EE}
+.mlink.primary:hover{background:#2C2418;color:#fff}
+.blogbox{display:block;border:1px solid var(--line);border-left:3px solid #26364F;
+  padding:.6rem .75rem;background:var(--paper);border-radius:2px;transition:.16s}
+.blogbox:hover{background:#fff;border-color:#CDBEA3;border-left-color:#26364F}
+.blogbox .bt{font-size:.85rem;font-weight:700;line-height:1.55;letter-spacing:-.02em}
+.blogbox .bm{margin-top:.25rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;
+  color:var(--ink3)}
+.msrc{margin-top:1.2rem;font-family:var(--mono);font-size:.6rem;line-height:1.8;
+  letter-spacing:.03em;color:var(--ink3);border-top:1px solid var(--line2);padding-top:.7rem}
+.toast{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,120%);z-index:95;
+  opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility .25s;
+  background:#17130E;color:#F5EFE2;padding:.55rem .9rem;border-radius:2rem;font-size:.78rem;
+  transition:transform .25s;box-shadow:0 12px 30px rgba(0,0,0,.35);max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+/* ───────── 반응형 ───────── */
+@media(max-width:980px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero{grid-template-columns:1fr;gap:1.1rem}
+  .hero-art{min-height:15rem;order:-1}
+  .rankrow{grid-template-columns:2.2rem 1fr 1.2rem;gap:.6rem}
+  .rankrow .ln{grid-column:2/3;font-size:.8rem}
+}
+@media(max-width:720px){
+  .topin{padding:.45rem .8rem;gap:.5rem}
+  .tabs{order:3;width:100%;margin-left:0;gap:.3rem}
+  .tab{flex:1;justify-content:center;padding:.38rem .5rem;font-size:.8rem}
+  .fs{order:2;margin-left:auto}
+  .mast{padding:1.3rem .9rem .3rem}
+  .hero{padding:.6rem .9rem 1.6rem}
+  .sec{padding:0 .9rem}
+  .grid{grid-template-columns:1fr;gap:.85rem}
+  .cover{height:9.4rem}
+  .sechead .en{display:none}
+  .themehead .en{display:none}
+  .rank{padding:1.7rem 0 1.8rem}
+  .rankrow{padding:.75rem .1rem}
+  .rankrow .num{font-size:1.25rem}
+  .sheet{left:0;top:auto;bottom:0;width:100%;max-height:92vh;
+    border-radius:12px 12px 0 0;transform:translateY(14px)}
+  .sheet.on{transform:translateY(0)}
+  .sheet .mcover{height:9rem}
+  .mbody{padding:1rem 1rem 1.6rem}
+  .mbody h2{font-size:1.5rem}
+  .btn{flex:1;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topin">
+    <a class="logo" href="#top" aria-label="Lot.76 Archive 맨 위로">
+      <b>Lot.76</b><span>ARCHIVE</span>
+    </a>
+    <nav class="tabs" aria-label="보기 방식">
+      <a class="tab" id="tabMap" href="https://hyper5401.github.io/amecaji-map/"
+         title="아메카지 매장 지도로 이동">🗺️ 지도</a>
+      <button class="tab on" id="tabMag" aria-current="page">📰 장소 매거진</button>
+    </nav>
+    <div class="fs" role="group" aria-label="글자 크기">
+      <span>가</span>
+      <button data-fs="13.5" aria-pressed="false" aria-label="글자 작게" title="작게">가</button>
+      <button data-fs="15" aria-pressed="true" aria-label="글자 보통" title="보통">가</button>
+      <button data-fs="17" aria-pressed="false" aria-label="글자 크게" title="크게">가</button>
+      <button data-fs="19" aria-pressed="false" aria-label="글자 아주 크게" title="특대">가</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="mast">
+    <div class="kicker"><span class="bar"></span>PLACES · 한국 아메카지 장소 매거진 · No.06</div>
+    <h1>장소가 옷을<br>만든다</h1>
+    <p class="deck">
+      전국 <b>242곳</b>의 아메카지·빈티지·수선 공방 가운데, 이번 호에 걸어볼 <b>15곳</b>.
+      연남의 2층, 성수의 지하, 서촌의 작업대, 그리고 미국 데님이 만들어진 좌표까지.
+    </p>
+    <div class="mastmeta">
+      <span>2026. 12. 16. 수</span>
+      <span>Lot.76 편집부</span>
+      <span>15 PLACES · 5 THEMES</span>
+      <span>데이터 · 아메카지 매장 DB v12-16</span>
+    </div>
+  </section>
+
+  <!-- 히어로 -->
+  <section class="hero" id="hero" aria-labelledby="heroName">
+    <div class="hero-copy">
+      <div class="badges">
+        <span class="badge" style="background:var(--mustard);color:#fff">EDITOR'S PICK</span>
+        <span class="badge src">연남동</span>
+        <span class="badge src">아메카지·워크웨어</span>
+        <span class="badge blog">블로그 연결</span>
+      </div>
+      <h2 id="heroName">모드맨<span class="en">MODEMAN · 2F, YEONNAM</span></h2>
+      <p class="lead">
+        버즈릭슨·풀카운트·오어슬로우·레드윙. 데님의 원단과 부츠의 라스트를
+        <b>같은 층에서 견주려면</b> 결국 이 2층으로 돌아오게 된다.
+      </p>
+      <ul class="hero-points">
+        <li><span class="lb">BRANDS</span><span>버즈릭슨 · 풀카운트 · 오어슬로우 · 레드윙</span></li>
+        <li><span class="lb">CHECK</span><span>셀비지 데님의 원단과 실루엣, 워크부츠의 라스트를 한 자리에서</span></li>
+        <li><span class="lb">LINK</span><span>《버즈릭슨 2024 FW 카탈로그》에서 정리한 국내 구매처</span></li>
+      </ul>
+      <div class="hero-cta">
+        <button class="btn primary" data-shop="AMC-010">매거진으로 읽기</button>
+        <a class="btn ghost" id="heroMap" href="https://hyper5401.github.io/amecaji-map/?shop=AMC-010">🗺️ 지도에서 위치 보기</a>
+      </div>
+    </div>
+
+    <figure class="hero-art fig-denim" style="margin:0">
+      <span class="plate">PLATE 01 · SEOUL / YEONNAM</span>
+      <span class="stamp">14OZ<br>SELVAGE</span>
+      <span class="hghost">MODEMAN</span>
+      <svg class="art" viewBox="0 0 420 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g stroke="rgba(255,255,255,.20)" stroke-width="1">
+          <path d="M0 34H420M0 68H420M0 102H420M0 136H420M0 170H420M0 204H420M0 238H420M0 272H420M0 306H420"/>
+          <path d="M34 0V340M68 0V340M102 0V340M136 0V340M170 0V340M204 0V340M238 0V340M272 0V340M306 0V340M340 0V340M374 0V340"/>
+        </g>
+        <g stroke="rgba(255,255,255,.42)" stroke-width="1">
+          <path d="M0 306H420"/>
+        </g>
+        <path d="M330 0V340" stroke="#B4472F" stroke-width="4"/>
+        <path d="M338 0V340" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+        <path d="M322 0V340" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-dasharray="5 4"/>
+      </svg>
+      <figcaption class="cap"><span>직접 그린 도판 · 사진 대체</span><span>TWILL WEAVE DIAGRAM</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- 랭킹 -->
+  <section class="rank" aria-labelledby="rankTitle">
+    <div class="sec">
+      <div class="sechead">
+        <span class="no">01</span>
+        <h2 id="rankTitle">오늘의 주목 장소</h2>
+        <span class="en">RANKING</span>
+      </div>
+      <ol class="ranklist" id="rankList"></ol>
+      <p class="ranknote">
+        순위는 이번 호 편집 기준 — 취급 브랜드의 밀도, 이번 호에서 연결한 기록, 새로 발굴한 곳.
+        유동 인구나 매출 순위가 아니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 피드 -->
+  <section class="feed sec" aria-labelledby="feedTitle">
+    <div class="sechead">
+      <span class="no">02</span>
+      <h2 id="feedTitle">지역·테마별 장소</h2>
+      <span class="en">PLACES / 14</span>
+    </div>
+    <nav class="themebar" id="themebar" aria-label="테마 바로가기"></nav>
+    <div id="feed"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="sec">
+    <div class="fm">Lot.76<span>ARCHIVE</span></div>
+    <p>
+      이 페이지는 장소 우선(Place-first) 매거진 구성입니다.
+      매장 정보는 《아메카지 매장 지도》 DB(242곳)에서 15곳을 골라 주소·카테고리·취급 브랜드·
+      공식 채널을 그대로 옮겼고, 관련 기록은 네이버 블로그 《Lot.76》 글과 연결했습니다.
+    </p>
+    <p>
+      사진은 쓰지 않았습니다. 저작권이 살아 있는 매장·제품 사진 대신, 직조·가죽·캔버스·활자를
+      도판(SVG/CSS)으로 그려 넣었습니다. 소개 문장은 매장 기본 정보를 바탕으로 쓴 편집 초안이며
+      방문 취재 전입니다 — 영업시간·재고는 방문 전에 각 매장 채널에서 확인하세요.
+    </p>
+    <div class="fine">Lot.76 ARCHIVE · 2026-12-16 · DATA amecaji_shops_index.json / blog_index.json</div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="mName" hidden>
+  <div class="mcover" id="mcover">
+    <span class="plate" id="mPlate"></span>
+    <span class="ghost" id="mGhost"></span>
+    <span class="figcap" id="mFigcap"></span>
+    <button class="xclose" id="mClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="mbody">
+    <div class="mkick" id="mKick"></div>
+    <h2 id="mName"></h2>
+    <div class="mbadges" id="mBadges"></div>
+    <div class="maddr"><span class="pb">◉</span><span id="mAddr"></span></div>
+    <p class="mintro" id="mIntro"></p>
+    <div class="mh">취급 · 확인 포인트</div>
+    <ul class="mpoints" id="mPoints"></ul>
+    <div class="mh">지도 · 채널</div>
+    <div class="mlinks" id="mLinks"></div>
+    <div id="mBlogWrap" hidden>
+      <div class="mh">관련 기록</div>
+      <a class="blogbox" id="mBlog" target="_blank" rel="noopener">
+        <div class="bt" id="mBlogTitle"></div>
+        <div class="bm" id="mBlogMeta"></div>
+      </a>
+    </div>
+    <p class="msrc" id="mSrc"></p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* ── 매장 데이터 (work/amecaji_shops_index.json 발췌 + 편집 원고) ───────── */
+var LIVE_MAP = 'https://hyper5401.github.io/amecaji-map/';
+
+var SHOPS = {
+  'AMC-010': {
+    name:'모드맨', en:'MODEMAN', plate:'PLATE 01', fig:'denim',
+    ghost:'MODEMAN', figcap:'FIG. 01 · 14OZ SELVAGE TWILL',
+    cat:'아메카지·워크웨어', region:'연남동', regionEn:'YEONNAM',
+    addr:'서울 마포구 월드컵북로4길 43 2층',
+    naver:'https://map.naver.com/p/entry/place/12302078', google:null,
+    ig:'http://www.instagram.com/modemanstore/', web:'http://www.mode-man.com/',
+    src:'바사투 EP.02 홍대/합정/연남편 (네이버 지도 저장 리스트)',
+    checked:'2026-12-14 목록 반영', isNew:false,
+    intro:'홍대·연남권에서 데님과 워크웨어를 한자리에서 보려면 먼저 떠오르는 곳. 태그에 걸린 네 브랜드가 이 가게의 성격을 대신한다 — 버즈릭슨의 헤비 아우터, 풀카운트의 셀비지, 오어슬로우의 캐주얼, 레드윙의 부츠. 원단과 봉제를 눈으로 확인하고 같은 기준으로 견주기 좋은 구성이다.',
+    points:['취급 — 버즈릭슨 · 풀카운트 · 오어슬로우 · 레드윙',
+            '확인 — 셀비지 데님의 원단과 실루엣을 매장 안에서 나란히',
+            '위치 — 월드컵북로4길 43, 2층 (연남동)'],
+    blog:{t:'[Catalog] 버즈릭슨 2024 FW 카탈로그 선별 아카이브 · 스펙 번역 & 국내 구매처·대체품 매칭',
+          d:'2026-12-08 · 네이버 블로그', u:'https://m.blog.naver.com/hyper540/224509122879'}
+  },
+  'AMC-056': {
+    name:'라스트픽', en:'LAST PICK', plate:'PLATE 02', fig:'olive',
+    ghost:'LAST PICK', figcap:'FIG. 02 · MIL-SPEC CANVAS',
+    cat:'아메카지·워크웨어', region:'성수', regionEn:'SEONGSU',
+    addr:'서울 성동구 뚝섬로17가길 48 1층 107호',
+    naver:'https://map.naver.com/p/entry/place/1912706334', google:null,
+    ig:'https://www.instagram.com/lastpick_seoul', web:'https://lastpick-store.com',
+    src:'바사투 EP.04 건대입구/성수/뚝섬 (네이버 지도 저장 리스트)',
+    checked:'2026-12-14 목록 반영', isNew:false,
+    intro:'성수 뚝섬로17가길 1층. 태그는 아메카지와 밀리터리 둘뿐이다. 최근 성수에서 늘어난 ‘빈티지+셀렉트’ 구성과 달리, 이 곳은 새 옷 중심의 아메카지·워크웨어 라인을 본다. 공식 사이트의 입고 공지를 먼저 확인하고 가면 헛걸음이 적다.',
+    points:['취급 — 아메카지 · 밀리터리', '확인 — 공식 사이트 lastpick-store.com 입고 공지',
+            '위치 — 뚝섬로17가길 48, 1층 107호'],
+    blog:null
+  },
+  'AMC-066': {
+    name:'서플라이루트 & 레드윙 성수 스토어', en:'SUPPLY ROUTE', plate:'PLATE 03', fig:'leather',
+    ghost:'SUPPLY\nROUTE', figcap:'FIG. 03 · OIL-TANNED WORK BOOT',
+    cat:'부츠·가죽·슈즈', region:'성수', regionEn:'SEONGSU',
+    addr:'서울 성동구 성수이로18길 32 1F, 2F',
+    naver:'https://map.naver.com/p/entry/place/2053996363', google:null,
+    ig:'https://www.instagram.com/supplyroute_seongsu', web:'https://supplyroute.co.kr/',
+    src:'Fashion Store (네이버 지도 저장 리스트)',
+    checked:'2026-12-14 목록 반영', isNew:false,
+    intro:'성수이로18길, 1층과 2층을 쓰는 레드윙·서플라이루트 성수 스토어. 부츠는 사이즈와 라스트를 직접 신어봐야 남는 단위라, 매거진에서는 무엇을 확인할지를 먼저 적어 두는 편이 낫다. 레드윙 아카이브에서 정리한 모델별 특징을 들고 가면 상담이 짧아진다.',
+    points:['취급 — 레드윙 · 워크부츠', '연결 — 《레드윙 8146 러프넥》 아카이브',
+            '위치 — 성수이로18길 32, 1F·2F'],
+    blog:{t:'[Boots Archive] 레드윙 8146 러프넥 — 브라이어 오일 슬릭 6인치 목토',
+          d:'2026-11-23 · 네이버 블로그', u:'https://m.blog.naver.com/hyper540/224488987058'}
+  },
+  'AMC-059': {
+    name:'A DECADE', en:'A DECADE', plate:'PLATE 04', fig:'archive',
+    ghost:'A\nDECADE', figcap:'FIG. 04 · SALVAGED AMERICANA',
+    cat:'빈티지·구제', region:'성수·서울숲', regionEn:'SEOUL FOREST',
+    addr:'서울 성동구 서울숲길 49 3층 A.DECADE',
+    naver:'https://map.naver.com/p/entry/place/1159067741', google:null,
+    ig:null, web:'http://adecade.co.kr',
+    src:'바사투 EP.04 건대입구/성수/뚝섬 (네이버 지도 저장 리스트)',
+    checked:'2026-12-14 목록 반영', isNew:false,
+    intro:'서울숲길 3층에 있는 빈티지숍. 성수의 빈티지가 대부분 연무장길과 성수이로 쪽에 몰려 있는 것과 달리 서울숲길에 있어, 서울숲 산책과 동선을 묶기 좋다. 빈티지는 재고가 곧 상품이라 방문 전 공식 사이트의 최근 소식을 확인하는 편이 좋다.',
+    points:['취급 — 빈티지', '동선 — 서울숲길, 서울숲 산책과 함께',
+            '위치 — 서울숲길 49, 3층'],
+    blog:null
+  },
+  'AMC-216': {
+    name:'언코우트 라운지', en:'UNCOUT', plate:'PLATE 05', fig:'denim',
+    ghost:'UNCOUT', figcap:'FIG. 05 · SECONDHAND DENIM',
+    cat:'빈티지·구제', region:'성수', regionEn:'SEONGSU',
+    addr:'서울 성동구 상원12길 20-14 2층',
+    naver:'https://map.naver.com/p/search/%EC%96%B8%EC%BD%94%EC%9A%B0%ED%8A%B8%20%EB%9D%BC%EC%9A%B4%EC%A7%80', google:null,
+    ig:null, web:null,
+    src:'피클 웹 발굴 (maps places · Google/Kakao)',
+    checked:'2026-12-16 확인', isNew:true,
+    intro:'상원12길 2층, 세컨핸드 데님·빈티지와 바버샵이 함께 있는 라운지형 매장. 이번 호에서 새로 발굴해 목록에 올린 곳이라(2026-12-16 확인) 아직 공식 채널이 잡히지 않았다. 방문 전 네이버 지도에서 영업 상태를 한 번 더 보는 편이 안전하다.',
+    points:['구성 — 세컨핸드 데님 · 빈티지 · 바버샵', '확인 — 공식 채널 미확인, 지도에서 영업 상태 확인',
+            '위치 — 상원12길 20-14, 2층'],
+    blog:null
+  },
+  'AMC-014': {
+    name:'뉴스보이빈티지 망원점', en:'NEWSBOY', plate:'PLATE 06', fig:'archive',
+    ghost:'NEWSBOY', figcap:'FIG. 06 · AMERICAN CLASSICS',
+    cat:'빈티지·구제', region:'망원동', regionEn:'MANGWON',
+    addr:'서울 마포구 포은로 48 204호',
+    naver:'https://map.naver.com/p/entry/place/1405414131', google:null,
+    ig:'https://www.instagram.com/newsboy_vintage/', web:'https://m.newsboyvintage.kr/',
+    src:'Fashion Store (네이버 지도 저장 리스트)',
+    checked:'2026-12-14 목록 반영', isNew:false,
+    intro:'포은로 48, 204호. 망원동 빈티지 매장 가운데 오래 알려진 이름이다. ‘망원점’이라는 이름대로 지점이 있는 매장이라, 같은 브랜드의 다른 지점과 재고가 다르다. 망원·합정 동선의 마지막 코스로 두기 좋다.',
+    points:['취급 — 빈티지', '확인 — 공식 사이트 m.newsboyvintage.kr·인스타그램',
+            '위치 — 포은로 48, 204호'],
+    blog:null
+  },
+  'AMC-027': {
+    name:'COLONIST', en:'COLONIST', plate:'PLATE 07', fig:'paper',
+    ghost:'COLONIST', figcap:'FIG. 07 · MIXED RACK',
+    cat:'편집숍·셀렉트', region:'연남동', regionEn:'YEONNAM',
+    addr:'서울 마포구 동교로51안길 14 COLONIST',
+    naver:'https://map.naver.com/p/entry/place/1466777428', google:null,
+    ig:'https://www.instagram.com/colonist_official', web:'http://colonist.kr/',
+    src:'바사투 EP.02 홍대/합정/연남편 (네이버 지도 저장 리스트)',
+    checked:'2026-12-14 목록 반영', isNew:false,
+    intro:'연남동 동교로51안길의 셀렉트숍. 태그는 빈티지·셀렉트로 갈린다. 큰길에서 한 블록 들어간 골목 안쪽이라 지나가며 들르기보다 목적을 두고 찾는 쪽이다. 연남의 다른 편집숍과 함께 반나절 코스로 묶기 좋다.',
+    points:['취급 — 빈티지 · 셀렉트', '확인 — 공식 사이트 colonist.kr',
+            '위치 — 동교로51안길 14'],
+    blog:null
+  },
+  'AMC-041': {
+    name:'BIRDNOTE', en:'BIRDNOTE', plate:'PLATE 08', fig:'denim',
+    ghost:'BIRDNOTE', figcap:'FIG. 08 · INDIGO CARD',
+    cat:'아메카지·워크웨어', region:'서촌', regionEn:'SEOCHON',
+    addr:'서울 종로구 자하문로16길 5 2층',
+    naver:'https://map.naver.com/p/entry/place/1768200277', google:null,
+    ig:null, web:'https://timelessgoldenera.com',
+    src:'바사투 Ep06 서촌 (네이버 지도 저장 리스트)',
+    checked:'2026-12-14 목록 반영', isNew:false,
+    intro:'자하문로16길 5, 2층. 카테고리는 아메카지·워크웨어지만 태그에 셀렉트가 붙는다 — 브랜드를 앞세우기보다 고르는 기준을 앞세우는 매장이라는 뜻이다. 서촌은 같은 거리에 편집숍이 밀집해 있어, 이 곳을 기준점으로 잡고 옆 골목을 도는 동선이 효율적이다.',
+    points:['취급 — 아메카지 · 셀렉트', '확인 — 공식 사이트 timelessgoldenera.com',
+            '위치 — 자하문로16길 5, 2층'],
+    blog:null
+  },
+  'AMC-042': {
+    name:'테이크 아이비', en:'TAKE IVY', plate:'PLATE 09', fig:'paper',
+    ghost:'TAKE IVY', figcap:'FIG. 09 · IVY OXFORD',
+    cat:'아메카지·워크웨어', region:'서촌', regionEn:'SEOCHON',
+    addr:'서울 종로구 자하문로9길 11 2층',
+    naver:'https://map.naver.com/p/entry/place/1293838676', google:null,
+    ig:'https://www.instagram.com/takeivy_official', web:'https://www.takeivy.co.kr',
+    src:'Fashion Store / Ronna 서촌,안국 (네이버 지도 저장 리스트)',
+    checked:'2026-12-14 목록 반영', isNew:false,
+    intro:'자하문로9길 11, 2층. 태그가 아이비·아메카지로 갈린다. 정통 아이비 쪽 셔츠·니트와 아메카지 쪽 데님·아우터를 한 매장에서 겹쳐 볼 수 있다는 것이 이 곳의 성격이다. 서촌에서 두 취향을 한 번에 확인하려면 여기부터.',
+    points:['취급 — 아이비 · 아메카지', '확인 — 공식 사이트 takeivy.co.kr',
+            '위치 — 자하문로9길 11, 2층'],
+    blog:null
+  },
+  'AMC-044': {
+    name:'테너리', en:'TANNERY', plate:'PLATE 10', fig:'leather',
+    ghost:'TANNERY', figcap:'FIG. 10 · HAND-WELTED LAST',
+    cat:'부츠·가죽·슈즈', region:'서촌', regionEn:'SEOCHON',
+    addr:'서울 종로구 자하문로 36 지하 1층 테너리',
+    naver:'https://map.naver.com/p/entry/place/1266467285', google:null,
+    ig:'http://www.instagram.com/tanneryshoes', web:'http://www.tanneryshoes.com',
+    src:'Ronna 서촌,안국 (네이버 지도 저장 리스트)',
+    checked:'2026-12-14 목록 반영', isNew:false,
+    intro:'자하문로 36, 지하 1층. 수제화 테너리. 기성화 매장이 라스트를 재는 곳이라면, 수제화 매장은 발 치수를 다시 재는 것으로 시작한다. 서촌에서 신발을 보는 기준점으로 삼기 좋은 자리다.',
+    points:['취급 — 수제화 · 구두', '연결 — 《수선 & 케어기: 울버린 1000마일》',
+            '위치 — 자하문로 36, 지하 1층'],
+    blog:{t:'[Boots Archive] 수선 & 케어기 - 8만 원에 업어온 울버린 1000마일',
+          d:'2026-11-15 · 네이버 블로그', u:'https://m.blog.naver.com/hyper540/224477475970'}
+  },
+  'AMC-232': {
+    name:'리부트', en:'REBOOT', plate:'PLATE 11', fig:'ink',
+    ghost:'REBOOT', figcap:'FIG. 11 · RAPID STITCHER',
+    cat:'수선·공방', region:'삼각지', regionEn:'SAMGAKJI',
+    addr:'서울 용산구 한강대로 198-1 1층',
+    naver:'https://map.naver.com/p/search/%EB%A6%AC%EB%B6%80%ED%8A%B8%20%EC%84%9C%EC%9A%B8', google:null,
+    ig:'https://www.instagram.com/reboot.repair', web:null,
+    src:'피클 웹 발굴 (maps places · Google/Kakao)',
+    checked:'2026-12-16 확인', isNew:true,
+    intro:'한강대로 198-1, 1층. 란디스 아웃솔 스티칭 머신을 갖춘 리솔·슈리페어 공방이다. 굿이어웰트 부츠의 밑창을 통째로 바꾸는 작업은 공방이 가진 장비가 결과를 가른다. 이번 호에서 새로 발굴한 곳(2026-12-16 확인)이라 작업 범위와 기간은 인스타그램·방문으로 확인하는 편이 좋다.',
+    points:['작업 — 리솔 · 굿이어웰트 · 슈케어', '장비 — 란디스 아웃솔 스티칭 머신',
+            '위치 — 한강대로 198-1, 1층 (삼각지)'],
+    blog:{t:'[Boots Archive] 케어기 Red Wing Blacksmith 3340 - 브라이어 오일 슬릭 4단계 부츠 케어',
+          d:'2026-11-17 · 네이버 블로그', u:'https://m.blog.naver.com/hyper540/224480294458'}
+  },
+  'AMC-233': {
+    name:'블랙샤인 명동본점', en:'BLACK SHINE', plate:'PLATE 12', fig:'ink',
+    ghost:'BLACK\nSHINE', figcap:'FIG. 12 · SOLE REPLACEMENT',
+    cat:'수선·공방', region:'명동', regionEn:'MYEONGDONG',
+    addr:'서울 중구 명동8가길 37 3층',
+    naver:'https://map.naver.com/p/search/%EB%B8%94%EB%9E%99%EC%83%A4%EC%9D%B8%20%EB%AA%85%EB%8F%99%EB%B3%B8%EC%A0%90', google:null,
+    ig:null, web:'http://www.blackshineshoecare.co.kr/',
+    src:'피클 웹 발굴 (maps places · Google/Kakao)',
+    checked:'2026-12-16 확인', isNew:true,
+    intro:'명동8가길 37, 3층. 레드윙 부츠의 전창교체와 슈케어를 전문으로 하는 매장이다. 오피스 상권 안에 있어 맡기고 찾아오는 방식이 가능한 위치라는 점이 이 곳의 값이다. 작업 전에 밑창 사양과 기간을 먼저 확인할 것.',
+    points:['작업 — 레드윙 전창교체 · 슈케어', '연결 — 《Red Wing 8875 Irish Setter》',
+            '위치 — 명동8가길 37, 3층'],
+    blog:{t:'[Boots Archive] Red Wing 8875 Irish Setter — 오로러셋 포티지의 기록',
+          d:'2026-11-16 · 네이버 블로그', u:'https://m.blog.naver.com/hyper540/224479207281'}
+  },
+  'AMC-167': {
+    name:'거스틴', en:'GUSTIN', plate:'PLATE 13', fig:'mustard',
+    ghost:'GUSTIN', figcap:'FIG. 13 · CROWDSOURCED SELVAGE',
+    cat:'해외·방직소/브랜드', region:'미국-캘리포니아', regionEn:'SAN FRANCISCO',
+    addr:'1789 Egbert Ave, San Francisco, CA 94124, USA',
+    naver:null, google:'https://www.google.com/maps/search/?api=1&query=37.726514,-122.398457',
+    ig:null, web:'https://www.weargustin.com/',
+    src:'피클 조사 · 미국 데님 방직소·브랜드',
+    checked:'2026-12-15 확인', isNew:false,
+    intro:'샌프란시스코의 거스틴은 재고를 쌓아 두고 파는 대신, 선주문이 모이면 그때 짓는 크라우드소싱 방식으로 데님과 워크웨어를 만든다. #547은 2024년 문을 닫은 비달리아 밀즈의 데드스톡 셀비지로 짠 모델 — 원단의 출처가 곧 상품 설명이 되는 사례다.',
+    points:['방식 — 크라우드소싱 선주문', '원단 — 비달리아 밀즈 데드스톡 셀비지',
+            '지도 — 해외는 구글 지도로 연결'],
+    blog:{t:'[피클] [Denim] 거스틴 #547 데드스탁 비달리아 셀비지 진 — 콘밀 드레이퍼 X3 직기의 마지막 유산',
+          d:'2026-12-15 · 노션 원고(초안)', u:'https://app.notion.com/p/Denim-547-X3-43755addbdad81ecb421f747a65bc8af'}
+  },
+  'AMC-166': {
+    name:'콘밀 화이트 오크', en:'WHITE OAK', plate:'PLATE 14', fig:'mustard',
+    ghost:'WHITE\nOAK', figcap:'FIG. 14 · DRAPER X3, 46 LOOMS',
+    cat:'해외·방직소/브랜드', region:'미국-노스캐롤라이나', regionEn:'GREENSBORO',
+    addr:'2420 Fairview St, Greensboro, NC 27405, USA',
+    naver:null, google:'https://www.google.com/maps/search/?api=1&query=36.10694,-79.77265',
+    ig:null, web:'https://www.wolfdenim.org/',
+    src:'피클 조사 · 미국 데님 방직소·브랜드',
+    checked:'2026-12-15 확인', isNew:false,
+    intro:'노스캐롤라이나 그린스보로, 콘밀 화이트 오크. 2018년 문을 닫기 전까지 124년 동안 미국 데님의 기준을 만들었고, 지금은 화이트 오크 레거시 재단이 보존한다. 매장이 아니라 유적에 가까운 장소 — 데님을 좋아한다면 한 번은 좌표를 확인해 둘 곳이다.',
+    points:['성격 — 폐쇄된 방직소 · 레거시 재단 보존', '원단 — 드레이퍼 X3 셔틀 직기',
+            '지도 — 구글 지도'],
+    blog:{t:'[피클] [Denim] 거스틴 #547 데드스탁 비달리아 셀비지 진 — 콘밀 드레이퍼 X3 직기의 마지막 유산',
+          d:'2026-12-15 · 노션 원고(초안)', u:'https://app.notion.com/p/Denim-547-X3-43755addbdad81ecb421f747a65bc8af'}
+  },
+  'AMC-165': {
+    name:'비달리아 밀즈', en:'VIDALIA MILLS', plate:'PLATE 15', fig:'mustard',
+    ghost:'VIDALIA', figcap:'FIG. 15 · 14OZ / LOUISIANA',
+    cat:'해외·방직소/브랜드', region:'미국-루이지애나', regionEn:'VIDALIA',
+    addr:'1 King Timahoe Dr, Vidalia, LA 71373, USA',
+    naver:null, google:'https://www.google.com/maps/search/?api=1&query=31.561993,-91.445969',
+    ig:null, web:null,
+    src:'피클 조사 · 미국 데님 방직소·브랜드',
+    checked:'2026-12-15 확인', isNew:false,
+    intro:'루이지애나 비달리아. 콘밀이 문을 닫은 뒤 그 직기 46대를 옮겨 와 14oz 셀비지 데님을 짰다. 2024년 파산하며 생산이 멈췄지만, 남은 데드스톡이 지금도 거스틴 #547 같은 제품의 원단으로 쓰인다.',
+    points:['직기 — 드레이퍼 X3 셔틀 46대', '상태 — 2024년 파산, 데드스톡 유통',
+            '지도 — 구글 지도'],
+    blog:{t:'[피클] [Denim] 거스틴 #547 데드스탁 비달리아 셀비지 진 — 콘밀 드레이퍼 X3 직기의 마지막 유산',
+          d:'2026-12-15 · 노션 원고(초안)', u:'https://app.notion.com/p/Denim-547-X3-43755addbdad81ecb421f747a65bc8af'}
+  }
+};
+
+var THEMES = [
+  { id:'seongsu', title:'성수 · 서울숲', en:'SEONGSU / SEOUL FOREST', cnt:4, total:29,
+    deck:'빈티지의 밀도가 가장 높은 동네. 연무장길의 지하와 서울숲길의 3층을 같이 본다.',
+    ids:['AMC-056','AMC-066','AMC-059','AMC-216'] },
+  { id:'hongdae', title:'홍대 · 연남', en:'HONGDAE / YEONNAM', cnt:2, total:37,
+    deck:'2층과 골목 안쪽에 숨은 셀렉트숍의 원조 격. 데님과 빈티지를 나눠 보기 좋다.',
+    ids:['AMC-014','AMC-027'] },
+  { id:'seochon', title:'서촌 · 안국', en:'SEOCHON / ANGUK', cnt:3, total:16,
+    deck:'자하문로 골목에 편집숍과 수제화 공방이 겹쳐 있다. 한 시간이면 핵심 동선이 된다.',
+    ids:['AMC-041','AMC-042','AMC-044'] },
+  { id:'repair', title:'수선 · 리페어', en:'REPAIR WORKSHOPS', cnt:2, total:5,
+    deck:'옷을 사는 곳이 아니라 살리는 곳. 부츠를 신는 사람에게 필요한 두 곳.',
+    ids:['AMC-232','AMC-233'] },
+  { id:'usa', title:'해외 · 미국 데님', en:'MADE IN USA', cnt:3, total:3,
+    deck:'데님이 만들어진 곳. 방직소와 브랜드의 좌표를 기록해 둔다.',
+    ids:['AMC-167','AMC-166','AMC-165'] }
+];
+
+var RANK = [
+  { id:'AMC-010', line:'버즈릭슨·풀카운트·오어슬로우, 데님 3사를 한 층에서 견준다' },
+  { id:'AMC-216', line:'세컨핸드 데님과 바버샵이 같은 공간에 — 이번 호 신규' },
+  { id:'AMC-232', line:'란디스 아웃솔 스티칭 머신이 있는 리솔 공방 — 이번 호 신규' },
+  { id:'AMC-167', line:'비달리아 데드스톡 #547, 미국에서 짓는 셀비지' },
+  { id:'AMC-044', line:'서촌 지하, 발 치수부터 다시 재는 수제화 매장' }
+];
+
+/* ── 유틸 ───────────────────────────────────────────────── */
+function el(tag, cls, html){
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (html != null) n.innerHTML = html;
+  return n;
+}
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ── 랭킹 렌더 ───────────────────────────────────────────── */
+(function renderRank(){
+  var box = document.getElementById('rankList');
+  RANK.forEach(function(r, i){
+    var s = SHOPS[r.id];
+    var b = el('button', 'rankrow');
+    b.type = 'button';
+    b.setAttribute('data-shop', r.id);
+    b.setAttribute('aria-label', s.name + ' 상세 보기');
+    b.innerHTML =
+      '<span class="num">' + String(i+1).padStart(2,'0') + '</span>' +
+      '<span class="nm">' + esc(s.name) + '<i>' + esc(s.regionEn) + '</i></span>' +
+      '<span class="ln">' + esc(r.line) + '</span>' +
+      '<span class="ar" aria-hidden="true">→</span>';
+    box.appendChild(b);
+  });
+})();
+
+/* ── 테마 바 ─────────────────────────────────────────────── */
+(function renderThemebar(){
+  var bar = document.getElementById('themebar');
+  THEMES.forEach(function(t){
+    var a = el('a');
+    a.href = '#th-' + t.id;
+    a.innerHTML = esc(t.title) + ' <b>' + t.cnt + '</b>';
+    bar.appendChild(a);
+  });
+})();
+
+/* ── 카드 렌더 ───────────────────────────────────────────── */
+(function renderFeed(){
+  var feed = document.getElementById('feed');
+  THEMES.forEach(function(t){
+    var sec = el('section', 'theme');
+    sec.id = 'th-' + t.id;
+    var head = el('div', 'themehead',
+      '<h3>' + esc(t.title) + '</h3><span class="cnt">' + t.cnt + '곳</span>' +
+      '<span class="en">' + esc(t.en) + '</span>');
+    sec.appendChild(head);
+    sec.appendChild(el('p', 'themedeck', esc(t.deck)));
+
+    var grid = el('div', 'grid');
+
+    t.ids.forEach(function(id){
+      var s = SHOPS[id];
+      var card = el('article', 'card');
+      card.setAttribute('data-shop', id);
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', s.name + ' 상세 보기');
+
+      var flags = '';
+      if (s.isNew) flags += '<span class="badge new">NEW</span>';
+      if (s.blog) flags += '<span class="badge blog">블로그</span>';
+
+      var tags = s.points[0].replace('취급 — ','').replace('작업 — ','').replace('구성 — ','')
+        .replace('방식 — ','').replace('성격 — ','');
+      var tagline = tags.split('·').slice(0,2).map(function(x){return '#' + x.trim().replace(/ /g,'');}).join(' ');
+
+      card.innerHTML =
+        '<div class="cover fig-' + s.fig + '">' +
+          '<span class="strip"></span>' +
+          '<span class="plate">' + esc(s.plate) + '</span>' +
+          (flags ? '<span class="cflags">' + flags + '</span>' : '') +
+          '<span class="ghost">' + esc(s.ghost).replace(/\n/g,'<br>') + '</span>' +
+          '<span class="figcap">' + esc(s.figcap) + '</span>' +
+        '</div>' +
+        '<div class="cbody">' +
+          '<div class="cmeta"><span>' + esc(s.region) + '</span><span class="dot">·</span>' +
+            '<span>' + esc(s.cat) + '</span></div>' +
+          '<h4 class="cname">' + esc(s.name) + '</h4>' +
+          '<p class="cdeck">' + esc(cardDeck(id)) + '</p>' +
+          '<div class="cfoot"><span class="ctags">' + esc(tagline) + '</span>' +
+            (s.blog ? '<span class="badge src" style="margin-left:auto">기록 연결</span>' : '') +
+          '</div>' +
+          '<p class="csrc"><span class="lb">출처</span><span>' + esc(srcShort(s.src)) + '</span></p>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+    /* 그리드 마지막 빈칸은 지도로 잇는 큐레이션 카드로 채운다 */
+    var rem = (3 - (t.ids.length % 3)) % 3;
+    if (rem > 0){
+      var note = el('aside', 'note' + (rem === 2 ? ' span2' : ''));
+      note.setAttribute('data-total', t.total);
+      note.innerHTML =
+        '<div class="mapart" aria-hidden="true"><span class="pin"></span>' +
+          '<span class="mcap">MAP · <b>' + t.total + ' PINS</b></span></div>' +
+        '<div class="nbody">' +
+          '<div class="nk">지도로 보기 · ' + t.total + '곳</div>' +
+          '<div class="nt">' + esc(t.title) + '<br>' + t.total + '곳 중 이번 호는 ' + t.ids.length + '곳</div>' +
+          '<p class="nd">나머지 ' + (t.total - t.ids.length) + '곳은 골목길까지 보이는 지도에 핀으로 표시해 두었습니다.</p>' +
+          '<a class="nl" href="' + LIVE_MAP + '" target="_blank" rel="noopener">지도에서 ' + t.total + '곳 보기 ↗</a>' +
+        '</div>';
+      grid.appendChild(note);
+    }
+
+    sec.appendChild(grid);
+    feed.appendChild(sec);
+  });
+})();
+
+function srcShort(s){
+  return String(s)
+    .replace(' (네이버 지도 저장 리스트)','')
+    .replace('피클 웹 발굴 (maps places · Google/Kakao)','피클 웹 발굴')
+    .replace('피클 조사 · 미국 데님 방직소·브랜드','피클 조사');
+}
+
+function cardDeck(id){
+  var d = {
+    'AMC-056':'아메카지와 밀리터리, 두 줄로만 거는 셀렉트.',
+    'AMC-066':'레드윙을 신어보고 관리까지 묻는 1~2층.',
+    'AMC-059':'서울숲길 3층, 미국 빈티지.',
+    'AMC-216':'세컨핸드 데님과 바버샵이 같은 층에.',
+    'AMC-014':'망원동 204호, 오래 알려진 이름의 빈티지.',
+    'AMC-027':'빈티지와 셀렉트를 겹친 연남의 골목.',
+    'AMC-041':'고르는 기준을 앞세우는 서촌의 아메카지.',
+    'AMC-042':'아이비와 아메카지가 한 매장에.',
+    'AMC-044':'지하의 수제화, 발부터 다시 재는 곳.',
+    'AMC-232':'란디스 머신이 있는 리솔 공방.',
+    'AMC-233':'명동에서 레드윙 전창교체.',
+    'AMC-167':'선주문으로 짓는 미국 셀비지.',
+    'AMC-166':'124년, 지금은 재단이 지키는 방직소.',
+    'AMC-165':'콘밀의 직기 46대, 2024년 파산.'
+  };
+  return d[id] || '';
+}
+
+/* ── 모달 ───────────────────────────────────────────────── */
+var scrim = document.getElementById('scrim');
+var sheet = document.getElementById('sheet');
+var lastFocus = null;
+var toastT = null;
+
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+}
+
+function linkBtn(href, label, cls, tgt){
+  return '<a class="mlink ' + (cls||'') + '" href="' + esc(href) + '" target="' + (tgt || '_blank') + '" rel="noopener">' + label + '</a>';
+}
+function mapUrl(id){ return LIVE_MAP + '?shop=' + encodeURIComponent(id); }
+
+function openShop(id){
+  var s = SHOPS[id];
+  if (!s) return;
+  lastFocus = document.activeElement;
+
+  var cover = document.getElementById('mcover');
+  cover.className = 'mcover fig-' + s.fig;
+  document.getElementById('mPlate').textContent = s.plate + ' · ' + s.regionEn;
+  document.getElementById('mGhost').innerHTML = esc(s.ghost).replace(/\n/g,'<br>');
+  document.getElementById('mFigcap').textContent = s.figcap;
+
+  document.getElementById('mKick').textContent = '장소 상세 · ' + id + ' · ' + s.cat;
+  var nameEl = document.getElementById('mName');
+  nameEl.innerHTML = esc(s.name) + (s.en && s.en !== s.name ? '<small>' + esc(s.en) + '</small>' : '');
+
+  var badges = '<span class="badge src">' + esc(s.region) + '</span>' +
+               '<span class="badge src">' + esc(s.cat) + '</span>';
+  if (s.isNew) badges += '<span class="badge new">NEW · 2026-12-16 발굴</span>';
+  if (s.blog) badges += '<span class="badge blog">관련 기록 ' + (s.blog.d.indexOf('노션') > -1 ? '노션' : '블로그') + '</span>';
+  document.getElementById('mBadges').innerHTML = badges;
+
+  document.getElementById('mAddr').textContent = s.addr;
+  document.getElementById('mIntro').textContent = s.intro;
+
+  document.getElementById('mPoints').innerHTML = s.points.map(function(p){
+    return '<li><span class="d"></span><span>' + esc(p) + '</span></li>';
+  }).join('');
+
+  var links = '';
+  if (s.google) links += linkBtn(s.google, '🗺️ 구글 지도에서 위치 보기', 'primary');
+  else if (s.naver) links += linkBtn(s.naver, '🗺️ 네이버 지도에서 위치 보기', 'primary');
+  links += linkBtn(mapUrl(id), '🗺️ 웹 지도에서 이 매장 보기', '', '_self');
+  if (s.ig) links += linkBtn(s.ig, '인스타그램');
+  if (s.web) links += linkBtn(s.web, '공식 사이트');
+  document.getElementById('mLinks').innerHTML = links;
+
+  var bw = document.getElementById('mBlogWrap');
+  if (s.blog){
+    bw.hidden = false;
+    document.getElementById('mBlog').href = s.blog.u;
+    document.getElementById('mBlogTitle').textContent = s.blog.t;
+    document.getElementById('mBlogMeta').textContent = s.blog.d + ' · 열기 ↗';
+  } else {
+    bw.hidden = true;
+  }
+
+  document.getElementById('mSrc').textContent =
+    '데이터 · ' + s.src + ' / ' + s.checked + ' / 아메카지 매장 DB';
+
+  scrim.hidden = false;
+  sheet.hidden = false;
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(function(){
+    scrim.classList.add('on');
+    sheet.classList.add('on');
+  });
+  document.getElementById('mClose').focus({ preventScroll: true });
+}
+
+function closeShop(){
+  scrim.classList.remove('on');
+  sheet.classList.remove('on');
+  document.body.style.overflow = '';
+  setTimeout(function(){
+    scrim.hidden = true;
+    sheet.hidden = true;
+  }, 220);
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+
+document.addEventListener('click', function(e){
+  var trg = e.target.closest('[data-shop]');
+  if (trg){ openShop(trg.getAttribute('data-shop')); }
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && sheet.classList.contains('on')) closeShop();
+  if ((e.key === 'Enter' || e.key === ' ') && document.activeElement &&
+      document.activeElement.classList.contains('card')){
+    e.preventDefault();
+    openShop(document.activeElement.getAttribute('data-shop'));
+  }
+});
+scrim.addEventListener('click', closeShop);
+document.getElementById('mClose').addEventListener('click', closeShop);
+
+/* ── 글자 크기 ───────────────────────────────────────────── */
+var fsButtons = Array.prototype.slice.call(document.querySelectorAll('[data-fs]'));
+function setFs(v){
+  document.documentElement.style.fontSize = v + 'px';
+  fsButtons.forEach(function(b){
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-fs') === String(v)));
+  });
+  try { localStorage.setItem('lot76mag.fs', v); } catch (err) {}
+}
+fsButtons.forEach(function(b){
+  b.addEventListener('click', function(){ setFs(b.getAttribute('data-fs')); });
+});
+try {
+  var saved = localStorage.getItem('lot76mag.fs');
+  if (saved && ['13.5','15','17','19'].indexOf(saved) > -1) setFs(saved);
+} catch (err) {}
+
+/* ── 탭 ─────────────────────────────────────────────────── */
+document.getElementById('tabMag').addEventListener('click', function(){
+  toast('지금 보고 있는 화면 · 장소 매거진');
+});
+</script>
+</body>
+</html>

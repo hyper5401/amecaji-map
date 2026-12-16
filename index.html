@@ -138,6 +138,7 @@ input,select{font:inherit;color:inherit}
   white-space:nowrap;display:flex;align-items:center;gap:.22rem;transition:background .14s,color .14s;
 }
 .tabs .tab.on{background:var(--surf);color:var(--ink);box-shadow:var(--shadow-sm)}
+.tabs .tab.magtab{text-decoration:none}
 .fsgroup{display:flex;gap:.05rem;background:var(--surf2);border-radius:999px;padding:.16rem;flex:0 0 auto}
 .fsgroup button{
   width:1.55rem;height:1.55rem;border-radius:50%;display:grid;place-items:center;
@@ -581,6 +582,8 @@ body.mapfull .mapattr{font-size:.6rem}
 /* small phones */
 @media (max-width: 520px){
   .tabs .tab .em{display:none}
+  .tabs .tab.magtab .em{display:inline}
+  .tabs .tab.magtab .lb{display:none}
   .tabs .tab{padding:.28rem .46rem;font-size:.73rem}
   .brand .bt{font-size:.92rem}
   .fsgroup button{width:1.42rem;height:1.42rem}
@@ -734,6 +737,7 @@ html[data-theme="night"] .newbadge{background:#E8402F}
   <nav class="tabs" role="tablist" aria-label="지도 구분">
     <button class="tab on" role="tab" data-view="shop" aria-selected="true"><span class="em">🗺️</span>지도</button>
     <button class="tab" role="tab" data-view="svc" aria-selected="false"><span class="em">🔧</span>수선·공방</button>
+    <a class="tab magtab" href="magazine.html" title="Lot.76 장소 매거진"><span class="em">📰</span><span class="lb">장소 매거진</span></a>
   </nav>
   <div class="grow"></div>
   <div class="fsgroup" role="group" aria-label="글자 크기">
@@ -2520,6 +2524,19 @@ const SVC=[{"id":"SVC-01","n":"공방백화점","c":7,"r":"동묘/동대문","rg
   if (state.view === 'svc') jump(preset('nation'));
 
   bootTiles();
+
+  /* 매거진 딥링크 — ?shop=AMC-xxx 이면 그 매장 핀으로 이동하고 상세 카드를 연다 */
+  (function(){
+    var m = /[?&]shop=([A-Za-z0-9_-]+)/.exec(window.location.search);
+    if (!m) return;
+    var id = decodeURIComponent(m[1]).toUpperCase();
+    var s = byId(id);
+    if (!s) return;
+    var inSvc = SVC.some(function(x){ return x.id === id; });
+    if (inSvc && state.view !== 'svc') setView('svc');
+    else if (!inSvc && state.view !== 'shop') setView('shop');
+    setTimeout(function(){ selectShop(id, {reveal:true}); }, 120);
+  })();
 
 })();
 </script>
