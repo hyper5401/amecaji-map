@@ -1081,7 +1081,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .mag-cover .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
   filter: saturate(.92) contrast(1.02); }
 .mag-cover.has-photo::before { background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.04) 40%, rgba(0,0,0,.66) 100%); }
-.mag-cover.has-photo .ghost { color: rgba(255,255,255,.34); text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.mag-cover.has-photo .ghost { color: rgba(255,255,255,.22); text-shadow: 0 1px 6px rgba(0,0,0,.45); }
 .mag-badge.visit { background: #1F5C46; color: #F1EFE5; }
 .mag-badge.photo { background: rgba(0,0,0,.5); color: #F1EFE5; }
 .mag-mgal { display: flex; gap: .45rem; overflow-x: auto; padding: .1rem 0 .25rem; scroll-snap-type: x mandatory;
@@ -1159,6 +1159,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 }
 .mag-mcover { position: relative; height: 8.4rem; overflow: hidden; isolation: isolate; }
 .mag-mcover::before { content: ""; position: absolute; inset: 0; z-index: 1; }
+.mag-mcover.has-photo { height: 11.5rem; background-size: cover; background-position: center; }
+.mag-mcover.has-photo::before { background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.02) 45%, rgba(0,0,0,.6) 100%); }
+.mag-mcover.has-photo .ghost { color: rgba(255,255,255,.26); }
 .mag-mcover .plate { position: absolute; left: .9rem; top: .7rem; z-index: 3; font-family: ui-monospace, Menlo, monospace;
   font-size: .56rem; letter-spacing: .14em; color: rgba(255,255,255,.7); }
 .mag-mcover .ghost { position: absolute; left: .9rem; bottom: .5rem; z-index: 2; font-family: Georgia, "Noto Serif KR", serif;
@@ -1781,7 +1784,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if (document.getElementById('magazine-view').classList.contains('hidden')) showViewMagazine();
     lastFocus = document.activeElement;
     var cover = document.getElementById('magMcover');
-    cover.className = 'mag-mcover mag-fig-' + (s.fig || 'ink');
+    cover.className = 'mag-mcover mag-fig-' + (s.fig || 'ink') + (hasPhoto(s) ? ' has-photo' : '');
+    cover.style.backgroundImage = hasPhoto(s) ? 'url("' + s.photos[0].u + '")' : '';
     document.getElementById('magMplate').textContent = (s.plate ? s.plate + ' · ' : '') + (s.regionEn || s.region || '');
     document.getElementById('magMghost').innerHTML = br(s.ghost || s.name);
     document.getElementById('magMfigcap').textContent = s.figcap || '';
