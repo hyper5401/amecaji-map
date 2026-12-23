@@ -2699,6 +2699,38 @@ svg.leaflet-image-layer.leaflet-interactive path {
         cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${TREND_DATA.stats.by_category[c]})</option>`).join("");
     }
 
+    // ── 트렌드 카드 '원문 ↗' — 정적 링크 보관함(#trendLinkBank)에서 노드를 옮겨 꽂는다 ──
+    //    (피클 미니앱은 파일에 정적으로 적힌 <a href> 만 연다. 동적으로 만든 <a> 는 미니앱에서 열리지 않는다)
+    function reclaimTrendLinks() {
+      const bank = document.getElementById("trendLinkBank");
+      if (!bank) return;
+      document.querySelectorAll("a[data-tlid]").forEach(a => { if (a.parentNode !== bank) bank.appendChild(a); });
+    }
+    function hydrateTrendLinks() {
+      const bank = document.getElementById("trendLinkBank");
+      const feed = document.getElementById("trend-days-feed");
+      if (!feed) return;
+      const missing = [];
+      feed.querySelectorAll("[data-trend-link]").forEach(slot => {
+        const id = slot.getAttribute("data-trend-link");
+        const a = bank ? bank.querySelector('a[data-tlid="' + id + '"]') : null;
+        if (a) slot.appendChild(a); else missing.push([slot, id]);
+      });
+      if (!missing.length) return;
+      const byId = {};
+      (TREND_DATA.days || []).forEach(d => (d.items || []).forEach(it => { byId[it.id] = it; }));
+      missing.forEach(([slot, id]) => {
+        const it = byId[id];
+        if (!it || !it.url) return;
+        const a = document.createElement("a");
+        a.setAttribute("href", it.url);
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener noreferrer");
+        a.className = "text-[11px] font-bold accent-text hover:underline";
+        a.textContent = "원문 ↗";
+        slot.appendChild(a);
+      });
+    }
     function renderTrendView() {
       const statsGrid = document.getElementById("trend-stats-grid");
       const axes = TREND_DATA.stats.by_axis || {};
@@ -2735,6 +2767,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
       const q = state.trendSearch.trim().toLowerCase();
       const feedEl = document.getElementById("trend-days-feed");
+      reclaimTrendLinks();
       const filteredDays = TREND_DATA.days.map(day => {
         if (state.trendWeek !== "all" && String(day.week) !== String(state.trendWeek)) return null;
         const matchedItems = day.items.filter(it => {
@@ -2782,13 +2815,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
                   <div class="flex flex-wrap gap-1">
                     ${(it.keywords || []).slice(0, 3).map(k => `<span class="px-1.5 py-0.5 rounded text-[10px] surface-card border warm-border">#${escapeHtml(k)}</span>`).join("")}
                   </div>
-                  ${it.url ? `<a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold accent-text hover:underline">원문 ↗</a>` : ""}
+                  ${it.url ? `<span data-trend-link="${escapeHtml(it.id)}"></span>` : ""}
                 </div>
               </div>
             `).join("")}
           </div>
         </article>
       `).join("");
+      hydrateTrendLinks();
     }
 
     function setView(viewName) {
@@ -3725,5 +3759,111 @@ window.PK_APPLY = function (res) {
 })();
 
 </script>
+<!-- 트렌드 카드 원문 링크 보관함: 피클 미니앱은 파일에 정적으로 적힌 <a href> 중 위에서부터 서로 다른 주소 100개까지만 연다.
+     최신 항목부터 고유 주소 87개를 여기에 심어 두고, 렌더 뒤 카드 안으로 노드를 옮겨 꽂는다(hydrateTrendLinks). -->
+<div id="trendLinkBank" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden">
+<a href="https://www.asiatime.co.kr/article/20261221500400" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-23-1">원문 ↗</a>
+<a href="https://hypebeast.com/jp/2026/12/wrangler-80th-anniversary-heritage-plus-collection-archive-denim-jacket-jeans-releas-info" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-23-2">원문 ↗</a>
+<a href="https://www.gearpatrol.com/footwear/danner-kevlar-light-plus-stack-boots/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-23-3">원문 ↗</a>
+<a href="https://www.apparelnews.co.kr/news/news_view/?cat=CAT11Z&amp;idx=229750" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-22-1">원문 ↗</a>
+<a href="https://wwd.com/menswear-news/mens-retail-business/sunspel-u-s-growth-raul-verdicchi-1239504834/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-22-2">원문 ↗</a>
+<a href="https://hypebeast.com/2026/12/masses-1930-vanson-leathers-grizzlyjacket-release-info" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-22-3">원문 ↗</a>
+<a href="https://www.japan.barbour.com/Page/news/detail/2026/1219/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-21-1">원문 ↗</a>
+<a href="https://www.gearpatrol.com/footwear/red-wing-8066-pecos-boot-copper-rough-and-tough/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-21-2">원문 ↗</a>
+<a href="https://www.apparelnews.co.kr/news/news_view/?cat=CAT113&amp;idx=229743" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-21-3">원문 ↗</a>
+<a href="https://www.musinsa.com/content/1580777107252814127" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-20-1">원문 ↗</a>
+<a href="https://www.pap-magazine.com/en/article/public-tokyo-seoul-flagship-store-sinsa-dong" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-20-2">원문 ↗</a>
+<a href="https://www.stitchdown.com/shoes-of-the-week/viberg-nicks-aldens-danner-paraboot/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-20-3">원문 ↗</a>
+<a href="https://www.pap-magazine.com/article/customellow-yowe-second-collaboration-eron2-jax2" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-19-1">원문 ↗</a>
+<a href="https://hypebeast.com/2026/12/neighborhood-jeff-hamilton-fw26-stadium-jacket-release-info" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-19-2">원문 ↗</a>
+<a href="https://www.gearpatrol.com/footwear/rose-anvil-grant-stone-troy-boot/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-19-3">원문 ↗</a>
+<a href="https://www.fashionn.com/board/read_new.php?number=63523&amp;sel_cat=&amp;table=1006" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-18-1">원문 ↗</a>
+<a href="https://www.gearpatrol.com/footwear/red-wing-heritage-beckman-discontinued/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-18-2">원문 ↗</a>
+<a href="https://shoegazing.com/2026/12/16/news-eu-and-india-sign-free-trade-agreement/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-18-3">원문 ↗</a>
+<a href="https://hypebeast.com/jp/2026/12/carhartt-wip-v-a-collaboration-michigan-coat-active-jacket-release-info" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-17-1">원문 ↗</a>
+<a href="https://www.gearpatrol.com/footwear/timberland-x-fragment-collaboration/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-17-2">원문 ↗</a>
+<a href="https://cathedral.jp/orderevents/45626/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-17-3">원문 ↗</a>
+<a href="https://dig-it.media/2nd/article/915264/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-16-1">원문 ↗</a>
+<a href="https://hypebeast.com/2026/12/stussy-dr-martens-7735-st-collaboration-release-info" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-16-2">원문 ↗</a>
+<a href="https://hypebeast.com/2026/12/james-blake-spotlights-stone-island-hand-decoloured-leather-jacket-ss27" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-16-3">원문 ↗</a>
+<a href="https://www.gearpatrol.com/footwear/red-wing-beams-classic-round-toe-moc-restock/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-15-1">원문 ↗</a>
+<a href="https://dig-it.media/2nd/article/919897/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-15-2">원문 ↗</a>
+<a href="https://www.gearpatrol.com/style/gustin-deadstock-vidalia-selvedge-jeans/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-15-3">원문 ↗</a>
+<a href="https://dig-it.media/lightning/article/918433/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-14-1">원문 ↗</a>
+<a href="https://www.stitchdown.com/shoes-of-the-week/crown-northampton-shell-cordovan-alden-caswell-attractions/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-14-2">원문 ↗</a>
+<a href="https://shoegazing.com/2026/12/10/asian-championships-of-shoe-shining-2027-qualifications/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-14-3">원문 ↗</a>
+<a href="https://www.stitchdown.com/expo/stitchdown-expo-2026-recap-one-heckuva-weekend-in-chicago/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-13-1">원문 ↗</a>
+<a href="https://www.gearpatrol.com/footwear/wolverine-filson-2256-collection/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-13-2">원문 ↗</a>
+<a href="https://blackbearbrand.com/blog-1/roughout-vs-suede-nubuck-horween-commander-jacket" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-13-3">원문 ↗</a>
+<a href="https://www.heddels.com/2026/12/fight-fire-with-gabardine-in-soundmans-stanley-jacket/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-12-1">원문 ↗</a>
+<a href="https://www.heddels.com/2026/12/freenote-cloth-opens-new-santa-monica-brick-and-mortar-party-december-4/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-12-2">원문 ↗</a>
+<a href="https://www.stitchdown.com/shoes-of-the-week/crown-northampton-shell-cordovan-alden-caswell-attractions/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-12-3">원문 ↗</a>
+<a href="https://hypebeast.com/2026/12/lart-de-lautomobile-levis-collaboration-release-info" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-11-1">원문 ↗</a>
+<a href="https://ec.hoshino-bespokeshoes.jp/en/pages/trunkshow" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-11-2">원문 ↗</a>
+<a href="https://bridlen.com/pages/trunk-shows-2026" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-11-3">원문 ↗</a>
+<a href="https://www.clutch-tokyo.jp/collections/goodnies" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-11-4">원문 ↗</a>
+<a href="https://levi.jp/pages/2026aw_premiumblack-3" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-10-1">원문 ↗</a>
+<a href="https://jelado.com/blogs/news/empire" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-10-2">원문 ↗</a>
+<a href="https://www.stitchdown.com/shoes-of-the-week/shoes-n-boots-of-the-week-grant-stone-clinch-russell-moccasins-viberg-alden-meermin/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-10-3">원문 ↗</a>
+<a href="https://www.heddels.com/2026/12/working-titles-the-bikeriders/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-10-4">원문 ↗</a>
+<a href="https://www.gearpatrol.com/footwear/wolverine-filson-2256-collection/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-09-1">원문 ↗</a>
+<a href="https://www.gearpatrol.com/footwear/red-wing-8224-chelsea-rancher-boot/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-09-2">원문 ↗</a>
+<a href="https://www.highsnobiety.com/p/comoli-clothing-interview/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-09-3">원문 ↗</a>
+<a href="https://hypebeast.com/2026/12/nonnative-pendleton-fall-winter-2026-exclusive-capsule-collaboration-release-info" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-08-1">원문 ↗</a>
+<a href="https://www.gearpatrol.com/style/schott-nyc-bespoke-post-roughout-leather-rancher-jacket-cyber-monday-sale/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-08-2">원문 ↗</a>
+<a href="https://www.zaikei.co.jp/releases/3742965/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-08-3">원문 ↗</a>
+<a href="https://hypebeast.com/2026/12/fullcount-m43-otakara-nyc-limited-16-pieces-worldwide-info" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-07-1">원문 ↗</a>
+<a href="https://theshoesnobblog.com/khish-the-work-green-cordovan-boots/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-07-2">원문 ↗</a>
+<a href="https://www.tradingpost-online.jp/blog/2026/12/04/ec_topics_jasc/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-06-1">원문 ↗</a>
+<a href="https://theoldriver.com/2026/11/28/ruttshoes-order-event-2026/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-06-2">원문 ↗</a>
+<a href="https://www.stitchdown.com/shoes-of-the-week/shoes-n-boots-of-the-week-grant-stone-clinch-russell-moccasins-viberg-alden-meermin/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-06-3">원문 ↗</a>
+<a href="https://www.stitchdown.com/shoes-of-the-week/shoes-n-boots-of-the-week-grant-stone-clinch-russell-moccasins-viberg-alden-meermin/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-05-1">원문 ↗</a>
+<a href="https://www.heddels.com/2026/11/kato-goes-all-out-on-outerwear-for-fw26-beach-cloth-selvedge-denim-melton-more/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-05-2">원문 ↗</a>
+<a href="https://newsroom.timberland.com/latest-news/timberland---aim--leon-dore-fw26-collaboration/s/6bf16e43-8376-4f29-aff8-c080ff60b450" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-05-3">원문 ↗</a>
+<a href="https://www.beams.co.jp/news/5127/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-04-1">원문 ↗</a>
+<a href="https://shoegazing.com/2026/11/29/report-chicago-super-trunk-show-at-stitchdown-expo-2026/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-04-2">원문 ↗</a>
+<a href="https://dig-it.media/clutch/article/912805/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-03-1">원문 ↗</a>
+<a href="https://www.gearpatrol.com/footwear/red-wing-round-toe-boot-cooper-rough-tough/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-03-2">원문 ↗</a>
+<a href="https://www.heddels.com/2026/11/kato-goes-all-out-on-outerwear-for-fw26-beach-cloth-selvedge-denim-melton-more/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-03-3">원문 ↗</a>
+<a href="https://www.gearpatrol.com/footwear/danner-x-beams-plus-x-william-ellery-collection/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-02-1">원문 ↗</a>
+<a href="https://www.gq.com/story/viberg-gauthier-borsarello-boots-11-24-2026" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-02-2">원문 ↗</a>
+<a href="https://japrix.co/blog/japanese-selvedge-denim-sizing-guide" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-02-3">원문 ↗</a>
+<a href="https://shoegazing.com/2026/11/29/report-chicago-super-trunk-show-at-stitchdown-expo-2026/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-01-1">원문 ↗</a>
+<a href="https://styleandserum.com/p/goodyear-welt" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-01-2">원문 ↗</a>
+<a href="https://worthbury.com/magazine/briefing/joor-menswear-units-price-outerwear/" target="_blank" rel="noopener noreferrer" data-tlid="2026-12-01-3">원문 ↗</a>
+<a href="https://www.gearpatrol.com/footwear/danner-field-legacy-boots-khaki/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-30-1">원문 ↗</a>
+<a href="https://mr-mag.com/robert-talbott-hosts-beorma-and-inverspey-for-madison-avenue-trunk-show/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-30-2">원문 ↗</a>
+<a href="https://denimhunters.com/n1-deck-jackets/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-30-3">원문 ↗</a>
+<a href="https://www.stitchdown.com/shoes-of-the-week/viberg-gauthier-borsarello-unmarked-ohn-lofgren-x-rose-anvil/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-29-1">원문 ↗</a>
+<a href="https://www.imn.jp/en/post/108057209107" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-29-2">원문 ↗</a>
+<a href="https://www.heddels.com/2026/11/a-new-medium-gears-up-for-cold-climes-with-sashiko-kersey-harris-tweed-outerwear/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-29-3">원문 ↗</a>
+<a href="https://www.gearpatrol.com/footwear/red-wing-round-toe-boot-cooper-rough-tough/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-28-1">원문 ↗</a>
+<a href="https://store.bitters.tokyo/blogs/blog-3/classic-sports-leather-jacket-fair-2026" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-28-2">원문 ↗</a>
+<a href="https://worthbury.com/magazine/briefing/joor-menswear-units-price-outerwear/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-28-3">원문 ↗</a>
+<a href="https://dig-it.media/lightning/article/917835/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-27-1">원문 ↗</a>
+<a href="https://www.gearpatrol.com/outdoors/filson-suede-short-lined-cruiser-jacket/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-27-2">원문 ↗</a>
+<a href="https://mr-mag.com/modern-heritage/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-27-3">원문 ↗</a>
+<a href="https://coolmaterial.com/feature/chicago-stitchdown-2026-event-recap/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-26-1">원문 ↗</a>
+<a href="https://crownnorthampton.com/blogs/news/horween-shell-cordovan-in-the-rambler-collection" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-26-2">원문 ↗</a>
+<a href="https://www.stitchdown.com/deals/constantly-updated-best-black-friday-2026-sales-on-shoes-boots-denim-and-menswear/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-26-3">원문 ↗</a>
+<a href="https://www.gq.com/story/viberg-gauthier-borsarello-boots-11-24-2026" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-25-1">원문 ↗</a>
+<a href="https://dig-it.media/clutch/article/912767/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-25-2">원문 ↗</a>
+<a href="https://coolmaterial.com/feature/chicago-stitchdown-2026-event-recap/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-24-1">원문 ↗</a>
+<a href="https://dig-it.media/lightning/article/915865/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-24-2">원문 ↗</a>
+<a href="https://wwd.com/sourcing-journal/sj-denim/carhartt-silver-lake-flagship-los-angeles-1239461190/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-24-3">원문 ↗</a>
+<a href="https://simpl.asia/trading-post-crockett-jones-order-fair-november-2026/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-23-1">원문 ↗</a>
+<a href="https://www.stitchdown.com/shoes-of-the-week/viberg-gauthier-borsarello-unmarked-ohn-lofgren-x-rose-anvil/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-23-2">원문 ↗</a>
+<a href="https://www.stitchdown.com/shoes-of-the-week/viberg-gauthier-borsarello-unmarked-ohn-lofgren-x-rose-anvil/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-23-3">원문 ↗</a>
+<a href="https://theshoesnobblog.com/chicago-super-trunk-show-2026-recap/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-22-1">원문 ↗</a>
+<a href="https://stridewise.com/goodyear-welt-vs-stitchdown/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-22-2">원문 ↗</a>
+<a href="https://prtimes.jp/main/html/rd/p/000000059.000031927.html" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-22-3">원문 ↗</a>
+<a href="https://wwd.com/sourcing-journal/sj-denim/jeanerica-sets-sights-on-global-retail-expansion-denim-1239419043/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-21-1">원문 ↗</a>
+<a href="https://www.justfresh.co/fashion/levis-keiji-kaneko-501-type-i-trucker-zozovilla" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-21-2">원문 ↗</a>
+<a href="https://prtimes.jp/main/html/rd/p/000000170.000046510.html" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-21-3">원문 ↗</a>
+<a href="https://www.gq.com/story/selvedge-denim-icons" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-20-1">원문 ↗</a>
+<a href="https://mr-mag.com/modern-heritage/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-20-3">원문 ↗</a>
+<a href="https://mr-mag.com/modern-heritage/" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-18-4">원문 ↗</a>
+<a href="https://www.gq.com/story/selvedge-denim-icons" target="_blank" rel="noopener noreferrer" data-tlid="2026-11-15-3">원문 ↗</a>
+</div>
 </body>
 </html>
