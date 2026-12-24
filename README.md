@@ -1,5 +1,12 @@
 # 아메카지 매장 지도 (Amekaji Korea Map)
 
+> **2026-12-24 공개 웹 고도화 (모듈 분리 · 딥링크 · 공유 · 제보)** — GitHub Pages 공개본을 2.65MB 단일 HTML에서 **`index.html` + `assets/`(css·js·vendor·trend-thumbs) + `data/`(stores·trends·magazine·geo-offline JSON)** 구조로 나눴습니다. 첫 화면은 `data/stores.json`만 읽어 뜨고, 트렌드·매거진·오프라인 지도는 그 탭을 열 때 지연 로딩합니다.
+> - **딥링크**: `?store=AMC-010`(매장 핀·상세) · `?region=서울-성수/서울숲`(권역) · `?view=trend|magazine|tracker|services` · `?q=검색어` · `?open=1`(영업 중) — 주소를 복사해 보내면 그 화면이 바로 열립니다. 매장 카드·상세의 `공유` 버튼이 그 매장 딥링크를 복사합니다.
+> - **OG/Twitter 미리보기**: `og:title`·`og:description`·`og:image`(`assets/og-cover.png`, 1200×630) 추가.
+> - **검색·필터**: 초성(ㅁㄷㅁ)·한글·영문·브랜드·지역 통합 검색, 영업시간 파싱 기반 `영업 중` 필터.
+> - **외부 사용자 안내**: 찜·방문·메모는 현재 기기 브라우저에만 저장됨을 목록·트래커에 표시하고, `폐업·정보 수정 제보` 모달(내용 복사 또는 GitHub Issue로 제보)을 넣었습니다.
+> - 기존 화이트 톤 UI · 좌측 패널 · 5탭 · 16권역 · 국내 네이버 지도/해외 구글 지도 링크 규칙 · 한국 줌 14 이상 OSM 자동 전환 · localStorage 개인화는 그대로입니다. (좁은 휴대폰 폭 ≤430px에서는 헤더에 5탭이 가로 스크롤로 보이는 대신 `가` 글자 크기 버튼과 다크 버튼 글자는 숨김 — 접힌 폴드 펼침 폭 700px 이상에서는 그대로 보입니다.)
+> - 매일 07:00 자동 빌드는 단일본(`amecaji_map_final.html` → 피클 미니앱·구글 드라이브)과 이 웹 공개본(`data/trends.json` · `assets/trend-thumbs/*.webp` · `index.html` 표기 · `assets/js/app.js` 폴백)을 함께 갱신합니다(`work/gemini-amecaji-map/_build_web.py`).
 > **2026-12-24 패션 트렌드 갱신** — 통합본의 「패션 트렌드」 탭 데이터를 **43일 · 126건(2026-11-12~12-24)**으로 갱신했습니다(12-24분 3건 추가: 맨온더분 北美 럭셔리 유통 진입 — LA 저스트 원 아이 이어 버그도프 굿맨·홀트 렌프루 SS27 입점, 40스타일 · Lee 1942 ‘COWBOY S101’ 복각 — 텍사스 롱혼 헤어온하이드 라벨·COWBOY 도넛 버튼, 진 ¥41,800·재킷 ¥57,200, 12/23 예약→2027년 1/1 발매 · 닥터마틴 1460 ‘크레이지 호스’ — DMS 그린·체리 레드, $180). 탭 머리글·브릿지 지표의 일수·건수 표기도 함께 고쳤고, 지도·사진·매거진·매장 정보는 그대로입니다.
 > **2026-12-23 패션 트렌드 원문 링크 수정** — 「패션 트렌드」 탭 카드의 `원문 ↗` 링크가 피클 미니앱에서 눌러도 열리지 않던 문제를 고쳤습니다. 미니앱은 파일에 정적으로 적힌 `<a href>` 중 페이지 위에서부터 서로 다른 주소 100개까지만 여는데, 카드 링크를 스크립트로 만들고 있어서 열리지 않았습니다 — 최신 항목부터 고유 주소 87개를 정적 링크 보관함(`#trendLinkBank`)에 심어 카드에 옮겨 꽂도록 바꿨고, 오래된 항목·새로 동기화된 항목은 종전처럼 일반 링크로 남습니다(GitHub Pages·드라이브 웹에서는 전 항목 정상).
 > **2026-12-23 패션 트렌드 갱신** — 통합본의 「패션 트렌드」 탭 데이터를 **42일 · 123건(2026-11-12~12-23)**으로 갱신했습니다(12-23분 3건 추가: ‘아빠 옷’ 벗은 클래식 — 히스 헤지스 매출 112%↑·2030 비중 43%·바스통·할리·이스트로그 협업 · 랭글러 80주년 ‘HERITAGE⁺’ 111MJ·124MJ 재킷 ¥33,000·11MWZ·13MWZ ¥25,000, 12/22 예약→2027년 1/1 발매 · Danner ‘Kevlar Light +Stack’ Stumptown×Waiper 일본 한정, 호윈 누벅·Glace·스티치다운 ¥132,000·12/26). 탭 머리글·브릿지 지표의 일수·건수 표기도 함께 고쳤고, 지도·사진·매거진·매장 정보는 그대로입니다.
@@ -25,7 +32,7 @@
 
 - 라이브: https://hyper5401.github.io/amecaji-map/
 - 장소 매거진: https://hyper5401.github.io/amecaji-map/magazine.html
-- 구성: 정적 파일 두 장 — 통합본 `index.html`(지도·수선·공방·방문 트래커·패션 트렌드·장소 매거진 5탭), 이전 매거진 `magazine.html` (외부 빌드 없음, GitHub Pages 정적 호스팅)
+- 구성: `index.html`(지도·수선·공방·방문 트래커·패션 트렌드·장소 매거진 5탭) + `assets/`(css·js·vendor·trend-thumbs·og-cover) + `data/`(stores·trends·magazine·geo-offline JSON) — 외부 빌드 없이 GitHub Pages 정적 호스팅으로 그대로 돕니다. 이전 매거진 `magazine.html`은 그대로 둡니다.
 - 장소 매거진은 이제 `index.html`의 `장소 매거진` 탭에서 읽습니다: https://hyper5401.github.io/amecaji-map/?view=magazine
 - 상단 탭 바의 `🗺️ 지도` · `🔧 수선·공방` 옆에 `📰 장소 매거진` 탭을 붙였습니다. 매거진 쪽 탭 바에는 `🗺️ 지도` 탭이 있어 두 화면을 오갈 수 있습니다.
 - 매거진의 `지도에서 위치 보기`는 `https://hyper5401.github.io/amecaji-map/?shop=AMC-010`처럼 **그 매장 핀 딥링크**로 열립니다. 지도는 `?shop=AMC-xxx`를 읽어 해당 매장(수선·공방 매장이면 그 탭으로 바꿔) 핀으로 이동하고 상세 카드를 엽니다.
@@ -86,7 +93,10 @@
 
 ## 수정 방법
 
-`index.html` 한 파일만 고치면 됩니다. 수정 후 `main` 브랜치에 푸시하면 GitHub Pages가 자동으로 다시 배포합니다(보통 30초~1분).
+- 화면·스타일·스크립트: `index.html` · `assets/js/*.js` · `assets/css/*.css`
+- 데이터: `data/stores.json`(매장 242곳·수선·공방 12곳) · `data/trends.json`(패션 트렌드) · `data/magazine.json`(장소 매거진) · `data/geo-offline.json`(오프라인 벡터 지도)
+- 패션 트렌드와 `index.html`의 일수·건수·기간 표기, `assets/js/app.js`의 폴백 상수는 매일 07:00 빌드(`work/gemini-amecaji-map/_build_trend.py` → `_build_final.py` → `_build_web.py`)가 `data/trends.json` · `assets/trend-thumbs/*.webp`와 함께 자동으로 갱신합니다.
+- 수정 후 `main` 브랜치에 푸시하면 GitHub Pages가 자동으로 다시 배포합니다(보통 30초~1분).
 
 ## 매장 정보
 
