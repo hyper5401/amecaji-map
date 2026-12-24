@@ -239,10 +239,10 @@
   letter-spacing: .05em; }
 
 /* ── 상세 시트 ── */
-.mag-scrim { position: fixed; inset: 0; background: rgba(10,12,8,.5); z-index: 80; opacity: 0;
+.mag-scrim { position: fixed; inset: 0; background: rgba(10,12,8,.5); z-index: 1200; opacity: 0;
   transition: opacity .2s; }
 .mag-scrim.on { opacity: 1; }
-.mag-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 81; background: var(--bg-cream);
+.mag-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1210; background: var(--bg-cream);
   border-top-left-radius: 1rem; border-top-right-radius: 1rem; border-top: 1px solid var(--border-warm);
   max-height: 90vh; overflow-y: auto; transform: translateY(12px); opacity: 0; transition: .22s;
   padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
