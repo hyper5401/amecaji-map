@@ -114,20 +114,72 @@
       box-shadow: 0 0 0 2px var(--accent-brass);
     }
 
+    /* Stacking hierarchy: map (isolated z=1) < header (1100) < toast (1150) < magazine sheet (1200+) < modals (2000) */
+    #app-header,
+    body > header {
+      z-index: 1100;
+    }
+    #toast {
+      z-index: 1150;
+    }
+    #bridge-modal,
+    #report-modal {
+      z-index: 2000;
+    }
+
     /* Map Layout */
     #app-main {
       height: calc(100vh - 58px);
+      height: calc(100dvh - 58px);
+      overflow: hidden;
     }
     #map-container {
       height: 100%;
-      min-height: 440px;
+      min-height: 0;
       position: relative;
+      z-index: 1;
+      isolation: isolate;
+      overflow: hidden;
     }
     #map {
       width: 100%;
       height: 100%;
       z-index: 1;
       background-color: #DCD7C9;
+    }
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+      #app-main {
+        height: calc(100vh - 58px);
+        height: calc(100dvh - 58px);
+        overflow: hidden;
+      }
+      #app-main > #side-menu {
+        height: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      #app-main > aside {
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+      }
+      #app-main > aside > div:first-child {
+        flex-shrink: 0;
+      }
+      #sidebar-list,
+      #tracker-panel {
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      #map-container {
+        height: 100%;
+        min-height: 0;
+      }
     }
     /* Subtle muted khaki-olive map tint in light mode */
     html:not(.dark-theme) .leaflet-tile-pane {
@@ -136,13 +188,16 @@
     @media (max-width: 767px) {
       #app-main {
         height: auto;
+        overflow: visible;
       }
       #map-container {
-        height: 400px;
-        min-height: 400px;
+        height: 380px;
+        min-height: 340px;
       }
-      #sidebar-list {
-        max-height: 55vh;
+      #sidebar-list,
+      #tracker-panel {
+        max-height: none;
+        overflow-y: visible;
       }
     }
 
@@ -214,9 +269,11 @@
 
 /* ===== Pickle 통합 배포 부가 스타일 ===== */
     html.no-tiles #map { background-color: var(--bg-subtle); }
-    body { padding-bottom: env(safe-area-inset-bottom); }
     /* 좁은 화면에서도 4단 글자 크기 버튼이 보이도록(브랜드 이름표는 접음) + 모바일 지도 높이 보정 */
-    @media (max-width: 767px) { #map { min-height: 400px; } }
+    @media (max-width: 767px) {
+      body { padding-bottom: env(safe-area-inset-bottom); }
+      #map { min-height: 340px; }
+    }
     @media (max-width: 430px) { #brand-home-btn .tracking-tight { display: none; } }
     /* 헤더 우측 수동 동기화 버튼(피클 prompt: 링크) — 가+ 글자 크기·다크 버튼과 같은 높이 */
     #sync-request-btn {
