@@ -1605,12 +1605,12 @@
     const svcCount = Array.isArray(RAW_DATA.services) ? RAW_DATA.services.length : 0;
     const daysCount = TREND_DATA
       ? ((TREND_DATA.range && TREND_DATA.range.days_count) || (Array.isArray(TREND_DATA.days) ? TREND_DATA.days.length : 0))
-      : 45;
+      : 46;
     const itemsCount = TREND_DATA
       ? ((TREND_DATA.range && TREND_DATA.range.total_items) || 0)
-      : 132;
+      : 135;
     const hasCache = Boolean(meta.shopsUpdated || meta.trendUpdated || meta.manifestUpdated);
-    const rawSync = meta.lastSyncedAt || (TREND_DATA && TREND_DATA.synced_at) || "2026-12-26 07:08";
+    const rawSync = meta.lastSyncedAt || (TREND_DATA && TREND_DATA.synced_at) || "2026-12-27 07:04";
     const syncText = rawSync.replace("T", " ").replace("+09:00", " KST").slice(0, 16) +
       (String(rawSync).includes("KST") ? "" : " KST");
 
