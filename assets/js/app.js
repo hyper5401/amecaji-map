@@ -1610,7 +1610,7 @@
       ? ((TREND_DATA.range && TREND_DATA.range.total_items) || 0)
       : 153;
     const hasCache = Boolean(meta.shopsUpdated || meta.trendUpdated || meta.manifestUpdated);
-    const rawSync = meta.lastSyncedAt || (TREND_DATA && TREND_DATA.synced_at) || "2027-01-02 07:02";
+    const rawSync = meta.lastSyncedAt || (TREND_DATA && TREND_DATA.synced_at) || "2027-01-03 02:16";
     const syncText = rawSync.replace("T", " ").replace("+09:00", " KST").slice(0, 16) +
       (String(rawSync).includes("KST") ? "" : " KST");
 
